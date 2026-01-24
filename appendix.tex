@@ -1,0 +1,201 @@
+\appendix
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{Appendixes}
+\chapter*{Appendixes}
+
+% Exclude appendix tables/figures from main lists
+\captionsetup{list=no}
+
+\setcounter{section}{0}
+\renewcommand{\thesection}{Appendix \arabic{section}}
+% Make section title behave more like a chapter-ish thing in appearance if needed, or just standard section
+% Standard section is bold, 4th size. This is fine for "Appendix 1".
+
+
+\section{} %% Dummy Section
+
+\begingroup
+% Appendix tables should not use the main "Table <chapter>-<n>" numbering.
+% Desired caption heading: "Appendix <section> Complete UST Tag Set".
+\renewcommand{\tablename}{Appendix}
+\renewcommand{\thetable}{\arabic{section}}
+% Override the global label separator (default is two spaces in the template).
+\captionsetup{labelsep=space}
+
+\begin{buptlongtable}{
+  >{\raggedright\arraybackslash}p{1.2cm}
+  >{\raggedright\arraybackslash}p{0.38\textwidth}
+  >{\raggedright\arraybackslash}p{1.2cm}
+  >{\raggedright\arraybackslash}p{0.38\textwidth}
+}{Complete UST Tagset}{tab:ust_tagset}
+\toprule
+\textbf{Type} & \textbf{Tag} & \textbf{Type} & \textbf{Tag} \\
+ \midrule
+\endfirsthead
+
+% \multicolumn{4}{c}{\footnotesize{\tablename~\thetable\ --- Continued}} \\
+% \toprule
+% \textbf{Type} & \textbf{Tag} & \textbf{Type} & \textbf{Tag} \\
+% \midrule
+\endhead
+
+% \midrule
+% \multicolumn{4}{r}{\footnotesize{(Continued on next page)}} \\
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+ANA & PRO (Anaphoric and deictic pronouns) & ANA & DEF (Definite determiners or demonstratives) \\
+ANA & HAS (Possessive pronouns) & ANA & REF (Reflexive and reciprocal pronouns) \\
+ANA & EMP (Emphatic pronouns) & ACT & GRE (Greetings and parting expressions) \\
+ACT & ITJ (Interjections and exclamations) & ACT & HES (Hesitation markers) \\
+ACT & QUE (Interrogative words) & EVE & EXS (Untensed simple eventive forms) \\
+EVE & EXG (Untensed progressive eventive forms) & EVE & EXT (Untensed perfect eventive forms) \\
+TNS & NOW (Present tense markers) & TNS & FUT (Future tense markers) \\
+TNS & PRG (Progressive aspect markers) & TNS & PFT (Perfect aspect markers) \\
+DSC & COO (Coordinate discourse relations) & DSC & APP (Appositional discourse relations) \\
+DSC & BUT (Contrastive discourse relations) & UNE & CON (General concepts or common nouns) \\
+UNE & ROL (Social or functional roles) & UNE & GRP (Group-denoting expressions) \\
+DXS & DXP (Spatial (place) deixis) & DXS & DXT (Temporal deixis) \\
+DXS & DXD (Discourse deixis) & LOG & ALT (Alternatives and repetitions) \\
+LOG & XCL (Exclusive quantifiers or modifiers) & LOG & NIL (Empty or semantically null elements) \\
+LOG & DIS (Disjunctive or existential quantifiers) & LOG & IMP (Implicational or conditional connectives) \\
+LOG & AND (Conjunctive or universal quantifiers) & MOD & NOT (Negation) \\
+MOD & NEC (Necessity modality) & MOD & POS (Possibility or permission modality) \\
+ATT & QUC (Concrete or exact quantities) & ATT & QUV (Vague or indefinite quantities) \\
+ATT & COL (Color descriptors) & ATT & IST (Intersective adjectives) \\
+ATT & SST (Subjective or evaluative adjectives) & ATT & PRI (Privative adjectives) \\
+ATT & DEG (Degree expressions) & ATT & INT (Intensifiers) \\
+ATT & SCO (Score or result expressions) & COM & EQU (Equative constructions) \\
+COM & MOR (Positive comparative forms) & COM & TOP (Superlative forms) \\
+COM & ORD (Ordinal numerals) & NAM & PER (Person names) \\
+NAM & GPE (Geo-political entities) & NAM & GPO (Geo-political origin or ethnicity) \\
+NAM & GEO (Geographical locations) & NAM & ORG (Organizations) \\
+NAM & ART (Artifacts or named products) & NAM & HAP (Named events or happenings) \\
+NAM & UOM (Units of measurement) & NAM & CTC (Contact information) \\
+NAM & URL (Uniform Resource Locators) & NAM & LIT (Literally used proper names) \\
+NAM & NTH (Other proper name types) & TIM & DAT (Full date expressions) \\
+TIM & DOM (Day of month) & TIM & YOC (Year of century) \\
+TIM & DOW (Day of week) & TIM & MOY (Month of year) \\
+TIM & DEC (Decade expressions) & TIM & CLO (Clock time expressions) \\
+ADD & MAN (Manner adjuncts) & ADD & RES (Reason adjuncts) \\
+ADD & AIM (Aim or purpose adjuncts) & ADD & OBJ (Object-related adjuncts) \\
+ADD & COM (Comparison adjuncts) & ADD & MOD (Modification markers) \\
+\end{buptlongtable}
+\endgroup
+
+
+
+% \begin{bupttable}{Features based on viewer behavior}{crowdwisdom2}
+%     \begin{tabular}{l|l|l}
+%         \hline \textbf{Feature} & \textbf{Description} & \textbf{Format and Theoretical Range}\\
+%         \hline Likes & Number of likes on Weibo & Numerical, $\mathbb{N}$ \\
+%         \hline Comments & Number of comments on Weibo & Numerical, $\mathbb{N}$ \\
+%         \hline Reposts & Number of reposts on Weibo & Numerical, $\mathbb{N}$ \\
+%         \hline
+%     \end{tabular}
+% \end{bupttable}
+
+% \section{Supplementary Data 2}
+% \begin{bupttable}{Complex features based on viewer behavior}{complexcrowdwisdom2}
+%     \begin{tabular}{l|l|l|l}
+% 		\hline
+%         \multicolumn{1}{c|}{\multirow{2}{*}{\textbf{Category}}} & \multicolumn{1}{c|}{\multirow{2}{*}{\textbf{Feature}}} & \multicolumn{2}{c}{\textbf{Unknown Header}} \\
+%         \cline{3-4}
+%          & & \multicolumn{1}{c|}{\textbf{Description}} & \multicolumn{1}{c}{\textbf{Format and Theoretical Range}} \\
+% 		\hline
+%         \multirow{3}{*}{Normal Interaction} & Likes & Number of likes & Numerical, $\mathbb{N}$ \\
+% 		\cline{2-4}
+%          & Comments & Number of comments & Numerical, $\mathbb{N}$ \\
+% 		\cline{2-4}
+%          & Reposts & Number of reposts & Numerical, $\mathbb{N}$ \\
+% 		\hline
+%         Abnormal Interaction & Envy & Number of envies & Numerical, $\mathbb{N}$ \\
+%         \hline
+%     \end{tabular}
+% \end{bupttable}
+
+% \buptfigure[width=0.15\textheight]{pictures/autoencoder}{Autoencoder Structure}{autoencoder}
+
+% \begin{lstlisting}[language=Python, caption=Subtraction, label=minus, tabsize=2]  
+% def minusFunc(a, b):
+% 	return a - b 
+% \end{lstlisting}  
+
+% \begin{equation}
+% \label{PCA_goal}
+% \begin{aligned}
+% \max_{\substack{\bm{W}}}  &  tr(\bm{W}^\mathrm{T}\bm{X}\bm{X}^ \mathrm{T}\bm{W})
+% \end{aligned}
+% \end{equation}
+
+% \section{Mathematical Symbols}
+% \begin{center}
+% 	\begin{tabular}{ccc}
+% 		\multicolumn{2}{c}{\textbf{Numbers and Arrays}} \\
+% 		\\
+% 		$a$ & Scalar (integer or real number)\\
+% 		$\bm{a}$ & Vector\\
+% 		$dim()$ & Dimension of vector\\
+% 		$\bm{A}$ & Matrix\\
+% 		$\bm{A}^\mathrm{T}$ & Transpose of matrix $\textbf{A}$\\
+% 		$\bm{I}$ & Identity matrix (dimension depends on context) \\
+%  		$diag(\bm{a})$ & Diagonal matrix with diagonal elements determined by vector $\bm{a}$ \\
+
+% 	\end{tabular}
+% \end{center}
+
+% % Translated Article
+% \newpage\backmatter
+% \thispagestyle{empty}
+% \phantomsection\addcontentsline{toc}{chapter}{Foreign Materials}
+% % Original first page, PDF scale 0.95
+% \includepdf[pages=1, scale=0.95, pagecommand=\begin{center}\translationtitlefont{Foreign Materials}\end{center}]{docs/translation.pdf}
+% % Remaining pages
+% \includepdf[pages=2-, scale=0.95]{docs/translation.pdf}
+
+% % Translation
+% \setcounter{chapter}{0}
+% \renewcommand{\thefigure}{~Trans-\arabic{chapter}-\arabic{figure}~}
+% \renewcommand{\theequation}{~Trans-\arabic{chapter}-\arabic{equation}~}
+% \renewcommand{\thetable}{~Trans-\arabic{chapter}-\arabic{table}~}
+% \renewcommand{\thelstlisting}{~Trans-\arabic{chapter}-\arabic{lstlisting}~}
+
+% \begin{center}
+% \phantomsection\addcontentsline{toc}{chapter}{Translation}
+% \translationtitlefont{Translation}
+% \end{center}
+% \vspace{8mm}
+% \thispagestyle{empty}
+
+
+% \begin{center}
+% \sanhao\heiti\textbf{The Spread of True and False News Online}
+
+% \xiaosihao\songti{Soroush Vosoughi, Deb Roy, Sinan Aral}
+
+% \xiaosihao\songti{Massachusetts Institute of Technology}
+% \end{center}
+
+% \songti{}
+% \begingroup 
+% \let\clearpage\relax
+% \let\cleardoublepage\relax
+
+% \chapter*{Chapter 1 Overview}
+% \newtranschapter
+
+% \section*{1.1 Overview}
+% Foundational theories in decision making, cooperation, communication, and markets all view the conceptualization of truth or accuracy as central to almost all human endeavor. Yet, both true and false information spread rapidly online. Defining what is true and what is false has become a common political strategy, rather than a debate based on agreed-upon facts. Our economy is not immune to the spread of disinformation. False rumors can affect stock prices and major investment movements...
+
+% (Placeholder text for translation...)
+
+% \newpage 
+% \chapter*{Chapter 2 I don't know what this is}
+% \newtranschapter
+
+% New social networking technologies have increased the speed and scale of information dissemination, but they have also facilitated the spread of misinformation...
+
+% \endgroup

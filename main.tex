@@ -1,0 +1,113 @@
+
+% 不需要区分奇偶页的请使用下面一行
+\documentclass[a4paper,oneside,12pt]{book}
+% 需要区分奇偶页的（即每一章第一页一定在奇数页上）请使用下面一行
+%\documentclass[a4paper,openright,12pt]{book}
+
+\usepackage{BUPTthesisEnglish}
+\usepackage{tikz}
+\usetikzlibrary{trees,positioning,arrows.meta}
+\usepackage{microtype} % 自动微调字符间距，极大改善排版溢出问题
+\usepackage{supertabular} % 支持跨页的表格
+\renewcommand{\cite}{\citep}
+
+%%%%%%%%%%%%%%%%%%%%%%%%% Compile Select %%%%%%%%%%%%%%%%%%%%%%%%%%
+% \includeonly{methodology}
+
+%%%%%%%%%%%%%%%%%%%%%%%%% Begin Documents %%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{document}
+
+% 封面
+\blankmatter
+\includepdf[pages=-]{docs/cover.pdf}  
+
+% 任务书
+\blankmatter
+\includepdf[pages=-]{docs/task.pdf}  
+
+% 成绩评定表
+% \blankmatter
+% \includepdf[pages=-]{docs/scoreTable.pdf}  
+
+% 诚信声明
+% \blankmatter
+% \includepdf[pages=-]{docs/statement.pdf} 
+
+\input{main.cfg}    % Main items 
+\include{abstract}  % Abstract
+
+% Table of Contents
+\frontmatter
+\tableofcontents
+\newpage
+\begingroup
+\let\clearpage\relax
+\listoftables
+\vspace{4em}
+\titlespacing{\chapter}{0pt}{0pt}{12pt}
+\listoffigures
+\endgroup
+
+% Main Body
+\newpage
+\mainmatter
+
+% Introduction
+\include{introduction}
+
+% Chapter 1 Literature Review
+\include{literature_review}
+
+% Chapter 2 Research Methodology
+\include{methodology}
+
+% Chapter 3 Results and Discussion
+\include{results_and_discussion}
+
+% Conclusion
+\include{conclusion}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Main Area Ends %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% References
+\clearpage
+\phantomsection
+% \addcontentsline{toc}{chapter}{References} % Handled by biblatex heading
+% \nocite{*}
+\begin{spacing}{2.0}
+\printbibliography[title=References]
+\end{spacing}
+
+% Acknowledgements
+\clearpage
+\chapter*{Acknowledgements}
+\phantomsection\addcontentsline{toc}{chapter}{Acknowledgements}
+\normalsize\thankwords
+
+% Appendix
+\include{appendix}
+
+% 从此处起，附录之后的材料不再写入目录（保留正文命令本身，仅屏蔽目录写入）。
+\begingroup
+\makeatletter
+\let\addcontentsline\@gobblethree
+\makeatother
+
+
+% 开题报告
+\blankmatter
+\phantomsection\addcontentsline{toc}{chapter}{开题报告}
+\includepdf[pages=-]{docs/openingReport.pdf}
+
+% % 中期检查表
+% \blankmatter
+% \phantomsection\addcontentsline{toc}{chapter}{中期检查表}
+% \includepdf[pages=-]{docs/interimReport.pdf}
+
+% % 教师指导毕业设计（论文）记录表
+% \blankmatter
+% \phantomsection\addcontentsline{toc}{chapter}{教师指导毕业设计（论文）记录表}
+% \includepdf[pages=-]{docs/guidance.pdf}
+
+\endgroup
+\end{document}

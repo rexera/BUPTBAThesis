@@ -1,0 +1,21 @@
+\chapter{Results and Discussion}
+
+\textbf{(TENTATIVE)}
+
+\section{Typological Word Order Patterns of E-C Functional Chunks}
+The typological comparison between English and Chinese reveals a fundamental divergence in information organization. While both languages generally adhere to the SVO framework, Chinese semantic chunk distribution exhibits a ``perception priority,'' whereas English is more strictly governed by syntactic principles. This section quantifies these differences through static distribution and dynamic flow analysis.
+
+\subsection{Static Distribution}
+Calculations of position probability density and Jensen-Shannon (JS) divergence quantify the salient discrepancies in the placement of adverbials and modifiers. English temporal and spatial information demonstrates a distinct tendency for right-branching extension (post-positioning). In contrast, Chinese favors pre-positioning or medial placement. Furthermore, the higher entropy observed in the positional distribution of Chinese semantic chunks reflects a greater flexibility in information packaging, characteristic of a discourse-oriented language.
+
+\subsection{Semantic Flow}
+Semantic transition matrices and chord diagrams elucidate the logic of clause assembly and the direction of information flow. The analysis highlights the ``Subject-Predicate pivot'' in English, which enforces a tree-like radiating sequence with relatively fixed semantic pathways. Chinese, conversely, manifests a linear ``chain'' sequence, aligning with the ``topic chain'' or ``run-on'' structures. The higher transition probability between adjacent semantic chunks in Chinese empirically verifies its paratactic nature, where meaning is constructed through linear juxtaposition rather than hierarchical embedding.
+
+\subsection{Form-Meaning Disentanglement}
+To determine whether positional asymmetry arises from lexical semantics or macro-typology, pre-trained semantic vectors and dimensionality reduction techniques are employed to disentangle form (position) from meaning (content). Clustering analysis demonstrates that semantic chunks of the same category (e.g., ``time'') overlap significantly in the vector space across languages, yet their positional distributions remain distinct. This dissociation confirms that word order differences are driven by macro-typological logic rather than micro-level lexical semantic variations.
+
+\section{E-C Word Order Behavior in LLM}
+The evaluation of the \texttt{Llama-3.1-8B} model in E-C translation tasks assesses the acquisition of natural target language word order. By comparing the distribution of semantic chunks in model-generated translations against native corpora, the study quantifies the model's ability to overcome source language ``negative transfer'' and avoid ``translationese.'' Results indicate that the model successfully reproduces target ordering in simple clauses. However, in structures requiring long-distance dependencies or complex modification, residual source language ordering persists (e.g., the retention of Chinese pre-nominal modifiers or English post-verbal adverbials), suggesting that the model has not yet fully established a linearization awareness independent of the source input.
+
+\section{Mechanistic Analysis of LLM Word Order Processing}
+Investigating the neural mechanisms underlying cross-lingual linearization focuses on structural conflict points, particularly long-distance reordering. Tracing the activation and inhibition patterns of sparse features reveals that during critical reordering timesteps (such as transposing a pre-posed source segment to a post-posed target position), specific ``inhibition heads'' or ``control features'' are significantly activated. These mechanisms appear to suppress the impulse for sequential, word-for-word translation, thereby enforcing the syntactic constraints of the target language. This process parallels the cognitive inhibition control observed in human bilingual processing.

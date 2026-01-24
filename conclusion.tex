@@ -1,0 +1,16 @@
+\chapter*{Conclusion}
+\addcontentsline{toc}{chapter}{Conclusion}
+
+\textbf{(TENTATIVE)}
+
+\section*{Major Findings}
+\addcontentsline{toc}{section}{Major Findings}
+This study systematically quantifies the typological divergence between English and Chinese word order on semantic-information level and its computational mirroring in LLMs. Empirical evidence from probability density and semantic flow analysis confirms that while English adheres to a recursive, syntax-governed right-branching structure anchored by the ``Subject-Predicate pivot,'' Chinese exhibits a linear, perception-driven ``topic chain'' pattern. Form-meaning disentanglement further verifies that these positional asymmetries are driven by macro-typological logic rather than lexical semantics. Regarding model behavior, the autoregressive Transformer demonstrates a capability to approximate target word order in short-span contexts but struggles with long-distance dependencies, where source language interference persists. Mechanistically, this reordering process relies on specific sparse features acting as ``inhibition heads'' to suppress sequential translation impulses, a functional analogue to human bilingual cognitive processing.
+
+\section*{Limitations}
+\addcontentsline{toc}{section}{Limitations}
+Despite these insights, several constraints merit objective acknowledgement. First, the functional chunking granularity employed here may not fully capture fine-grained semantic role relationships, occasionally obscuring the distinction between thematic roles within complex arguments. Second, strict one-to-one correspondence between English and Chinese semantic chunks remains theoretically and practically elusive due to the inherent asymmetry in segmentation standards and information packaging strategies. Third, the scope of inquiry is currently restricted to the sentence unit. This boundary excludes suprasentential factors, such as inter-sentential cohesion and coherence, which play a non-negligible role in determining word order, particularly in discourse-oriented languages like Chinese.
+
+\section*{Future Prospects}
+\addcontentsline{toc}{section}{Future Prospects}
+Subsequent research should aim to transcend these limitations by refining semantic representations to incorporate event logic and deeper argument structures. Expanding the analytical framework from the sentence to the discourse level, and encompassing a wider array of typologically diverse languages, will yield more robust generalizations. Furthermore, comparative studies should extend beyond autoregressive architectures to investigate the linearization capabilities and underlying mechanisms of alternative modeling paradigms, such as diffusion language models (DLMs) \cite{bie_llada20_2025} and state space models (SSMs) \cite{gu2024mambalineartimesequencemodeling}. Finally, exploring how data-driven optimization, specifically through supervised fine-tuning (SFT) or reinforcement learning (RL) with linguistically curated corpora and reward signals \cite{huggingfacecourse}, can enhance the structural sensitivity of models remains a critical avenue for bridging the gap between statistical probability and typological competence.
