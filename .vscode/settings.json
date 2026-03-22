@@ -56,5 +56,6 @@
         "*.bcf",
         "*.synctex.gz"
     ],
-    "latex-workshop.latex.autoClean.run": "onBuilt"
+    "latex-workshop.latex.autoClean.run": "onBuilt",
+    "latex-workshop.latex.autoBuild.run": "never"
 }

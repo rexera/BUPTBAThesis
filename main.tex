@@ -33,8 +33,8 @@
 % \blankmatter
 % \includepdf[pages=-]{docs/statement.pdf} 
 
-\input{main.cfg}    % Main items 
-\include{abstract}  % Abstract
+\input{0_title_and_acknowledgements.cfg}    % Main items 
+\include{1_abstract}  % Abstract
 
 % Table of Contents
 \frontmatter
@@ -53,19 +53,19 @@
 \mainmatter
 
 % Introduction
-\include{introduction}
+\include{2_introduction}
 
 % Chapter 1 Literature Review
-\include{literature_review}
+\include{3_literature_review}
 
 % Chapter 2 Research Methodology
-\include{methodology}
+\include{4_methodology}
 
 % Chapter 3 Results and Discussion
-\include{results_and_discussion}
+\include{5_results_and_discussion}
 
 % Conclusion
-\include{conclusion}
+\include{6_conclusion}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%% Main Area Ends %%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -85,7 +85,7 @@
 \normalsize\thankwords
 
 % Appendix
-\include{appendix}
+\include{7_appendix}
 
 % 从此处起，附录之后的材料不再写入目录（保留正文命令本身，仅屏蔽目录写入）。
 \begingroup

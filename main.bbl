@@ -6268,11 +6268,43 @@
       \field{pages}{209\bibrangedash 220}
       \range{pages}{12}
     \endentry
+    \entry{qwen35blog}{report}{}{}
+      \name{author}{1}{}{%
+        {{hash=4622c4bb7444dadba22813c2addff5e7}{%
+           family={{Qwen Team}},
+           familyi={Q\bibinitperiod}}}%
+      }
+      \strng{namehash}{4622c4bb7444dadba22813c2addff5e7}
+      \strng{fullhash}{4622c4bb7444dadba22813c2addff5e7}
+      \strng{fullhashraw}{4622c4bb7444dadba22813c2addff5e7}
+      \strng{bibnamehash}{4622c4bb7444dadba22813c2addff5e7}
+      \strng{authorbibnamehash}{4622c4bb7444dadba22813c2addff5e7}
+      \strng{authornamehash}{4622c4bb7444dadba22813c2addff5e7}
+      \strng{authorfullhash}{4622c4bb7444dadba22813c2addff5e7}
+      \strng{authorfullhashraw}{4622c4bb7444dadba22813c2addff5e7}
+      \field{sortinit}{Q}
+      \field{sortinithash}{ce69a400a872ddd02ee7fdb3b38c6abd}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{month}{2}
+      \field{title}{Qwen3.5: Accelerating Productivity with Native Multimodal Agents}
+      \field{type}{techreport}
+      \field{year}{2026}
+      \verb{urlraw}
+      \verb https://qwen.ai/blog?id=qwen3.5
+      \endverb
+      \verb{url}
+      \verb https://qwen.ai/blog?id=qwen3.5
+      \endverb
+    \endentry
     \entry{qwen3_technical_report_2025}{report}{}{}
       \name{author}{61}{}{%
-        {{hash=baec0dda247d68e65329d4726a22427e}{%
-           family={Qwen-Team},
-           familyi={Q\bibinithyphendelim T\bibinitperiod}}}%
+        {{hash=4622c4bb7444dadba22813c2addff5e7}{%
+           family={{Qwen Team}},
+           familyi={Q\bibinitperiod}}}%
         {{hash=4a2d07c6b724d5792733910f2dc082f4}{%
            family={Yang},
            familyi={Y\bibinitperiod},
@@ -6574,14 +6606,14 @@
            given={Zihan},
            giveni={Z\bibinitperiod}}}%
       }
-      \strng{namehash}{086386918b17c6240e0532b59d0e7427}
-      \strng{fullhash}{873c33c13c3555c885e4a0bc9a1375d2}
-      \strng{fullhashraw}{873c33c13c3555c885e4a0bc9a1375d2}
-      \strng{bibnamehash}{ff3088aeb418f6f97b6737bc5bcfd09b}
-      \strng{authorbibnamehash}{ff3088aeb418f6f97b6737bc5bcfd09b}
-      \strng{authornamehash}{086386918b17c6240e0532b59d0e7427}
-      \strng{authorfullhash}{873c33c13c3555c885e4a0bc9a1375d2}
-      \strng{authorfullhashraw}{873c33c13c3555c885e4a0bc9a1375d2}
+      \strng{namehash}{a068b9f308cd0c172af7c149074af562}
+      \strng{fullhash}{96997f7aead07d40116ca380c4393358}
+      \strng{fullhashraw}{96997f7aead07d40116ca380c4393358}
+      \strng{bibnamehash}{98e0464352af1fff039c816a7c896b45}
+      \strng{authorbibnamehash}{98e0464352af1fff039c816a7c896b45}
+      \strng{authornamehash}{a068b9f308cd0c172af7c149074af562}
+      \strng{authorfullhash}{96997f7aead07d40116ca380c4393358}
+      \strng{authorfullhashraw}{96997f7aead07d40116ca380c4393358}
       \field{sortinit}{Q}
       \field{sortinithash}{ce69a400a872ddd02ee7fdb3b38c6abd}
       \field{extradatescope}{labelyear}
@@ -15846,11 +15878,43 @@
       \field{pages}{209\bibrangedash 220}
       \range{pages}{12}
     \endentry
+    \entry{qwen35blog}{report}{}{}
+      \name{author}{1}{}{%
+        {{hash=4622c4bb7444dadba22813c2addff5e7}{%
+           family={{Qwen Team}},
+           familyi={Q\bibinitperiod}}}%
+      }
+      \strng{namehash}{4622c4bb7444dadba22813c2addff5e7}
+      \strng{fullhash}{4622c4bb7444dadba22813c2addff5e7}
+      \strng{fullhashraw}{4622c4bb7444dadba22813c2addff5e7}
+      \strng{bibnamehash}{4622c4bb7444dadba22813c2addff5e7}
+      \strng{authorbibnamehash}{4622c4bb7444dadba22813c2addff5e7}
+      \strng{authornamehash}{4622c4bb7444dadba22813c2addff5e7}
+      \strng{authorfullhash}{4622c4bb7444dadba22813c2addff5e7}
+      \strng{authorfullhashraw}{4622c4bb7444dadba22813c2addff5e7}
+      \field{sortinit}{Q}
+      \field{sortinithash}{ce69a400a872ddd02ee7fdb3b38c6abd}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{month}{2}
+      \field{title}{Qwen3.5: Accelerating Productivity with Native Multimodal Agents}
+      \field{type}{techreport}
+      \field{year}{2026}
+      \verb{urlraw}
+      \verb https://qwen.ai/blog?id=qwen3.5
+      \endverb
+      \verb{url}
+      \verb https://qwen.ai/blog?id=qwen3.5
+      \endverb
+    \endentry
     \entry{qwen3_technical_report_2025}{report}{}{}
       \name{author}{61}{}{%
-        {{hash=baec0dda247d68e65329d4726a22427e}{%
-           family={Qwen-Team},
-           familyi={Q\bibinithyphendelim T\bibinitperiod}}}%
+        {{hash=4622c4bb7444dadba22813c2addff5e7}{%
+           family={{Qwen Team}},
+           familyi={Q\bibinitperiod}}}%
         {{hash=4a2d07c6b724d5792733910f2dc082f4}{%
            family={Yang},
            familyi={Y\bibinitperiod},
@@ -16152,14 +16216,14 @@
            given={Zihan},
            giveni={Z\bibinitperiod}}}%
       }
-      \strng{namehash}{086386918b17c6240e0532b59d0e7427}
-      \strng{fullhash}{873c33c13c3555c885e4a0bc9a1375d2}
-      \strng{fullhashraw}{873c33c13c3555c885e4a0bc9a1375d2}
-      \strng{bibnamehash}{ff3088aeb418f6f97b6737bc5bcfd09b}
-      \strng{authorbibnamehash}{ff3088aeb418f6f97b6737bc5bcfd09b}
-      \strng{authornamehash}{086386918b17c6240e0532b59d0e7427}
-      \strng{authorfullhash}{873c33c13c3555c885e4a0bc9a1375d2}
-      \strng{authorfullhashraw}{873c33c13c3555c885e4a0bc9a1375d2}
+      \strng{namehash}{a068b9f308cd0c172af7c149074af562}
+      \strng{fullhash}{96997f7aead07d40116ca380c4393358}
+      \strng{fullhashraw}{96997f7aead07d40116ca380c4393358}
+      \strng{bibnamehash}{98e0464352af1fff039c816a7c896b45}
+      \strng{authorbibnamehash}{98e0464352af1fff039c816a7c896b45}
+      \strng{authornamehash}{a068b9f308cd0c172af7c149074af562}
+      \strng{authorfullhash}{96997f7aead07d40116ca380c4393358}
+      \strng{authorfullhashraw}{96997f7aead07d40116ca380c4393358}
       \field{sortinit}{Q}
       \field{sortinithash}{ce69a400a872ddd02ee7fdb3b38c6abd}
       \field{extradatescope}{labelyear}
