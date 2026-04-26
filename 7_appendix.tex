@@ -1,8 +1,8 @@
 \appendix
 \clearpage
 \phantomsection
-\addcontentsline{toc}{chapter}{Appendixes}
-\chapter*{Appendixes}
+\addcontentsline{toc}{chapter}{Appendix}
+\chapter*{Appendix}
 
 % Exclude appendix tables/figures from main lists
 \captionsetup{list=no}
@@ -12,9 +12,73 @@
 % Make section title behave more like a chapter-ish thing in appearance if needed, or just standard section
 % Standard section is bold, 4th size. This is fine for "Appendix 1".
 
+% Restore normal after-skip for this prose section (the global appendix
+% override uses -1.4\baselineskip which overlaps body text into the heading).
+\titlespacing*{\section}{0pt}{0pt}{1em}%
+\section{}
+\begingroup
+\label{sec:sae_appendix}
+\captionsetup{labelsep=space}
 
-\section{} %% Dummy Section
+This appendix explains what a Sparse Autoencoder (SAE) learns during training, what a feature-activation pair means, what mathematical operation an intervention performs, and how that operation propagates to the final generated text. The central idea is that an SAE builds a sparse coordinate system over the language model's internal representations, so that each active coordinate carries an index identifying which learned pattern it represents and a numerical value indicating how strongly that pattern is present at a given word position.
 
+At each token\footnote{In corpus linguistics, a token is one occurrence of a word in text. In language modeling, a token is a subword unit produced by Byte Pair Encoding (BPE): common words stay whole, while rarer words are split into smaller subwords \cite{sennrich-etal-2016-neural}. The two uses of ``token'' operate at different granularities.} position, the model maintains an internal numerical vector called a hidden state. We write this hidden state as $h_t$, where $t$ is the position of the token. Each $h_t$ is a list of numbers (a vector) whose entries collectively encode the model's understanding of that token in context.
+
+Before the SAE encoder processes $h_t$, a preprocessing step subtracts a learned bias vector $b_{dec}$ (called the decoder bias, explained below) to produce a centered version $\tilde{h}_t = h_t - b_{dec}$. This centering removes a baseline offset and lets the encoder focus on meaningful deviations. The SAE encoder then maps this centered hidden state into a much higher-dimensional space and applies a nonlinear filter. The formula is
+
+\begin{equation}
+z_t = \mathrm{ReLU}(W_{enc}\,\tilde{h}_t + b_{enc}).
+\end{equation}
+
+$W_{enc}$ is the encoder weight matrix, a large table of learned numbers that linearly transforms $\tilde{h}_t$ from its original dimensionality into a much larger one (in our case, from a few thousand dimensions to 262,144). $b_{enc}$ is the encoder bias, a vector of learned offsets added after the linear transformation to shift the result into a useful range. The function $\mathrm{ReLU}$ (Rectified Linear Unit) then zeroes out every negative entry in the result and keeps positive entries unchanged. The output $z_t$ is a long vector where most entries are zero and only a few are positive, each positive entry corresponding to a candidate feature that is tentatively active at token position $t$.
+
+Even after applying $\mathrm{ReLU}$, the vector $z_t$ may still contain more nonzero entries than desired. A second step enforces strict sparsity by retaining only the $k$ largest values and discarding the rest:
+
+\begin{equation}
+(I_t, a_t) = \mathrm{TopK}(z_t, k).
+\end{equation}
+
+Here, $\mathrm{TopK}$ is a selection function that scans the vector $z_t$, picks out the $k$ entries with the highest values, and returns two things: $I_t$, the set of indices (positions within the 262,144-dimensional vector) where those top entries sit, and $a_t$, the set of corresponding activation values at those positions. The parameter $k$ is a fixed integer chosen before training (128 in our setup). Because every entry in $z_t$ has already passed through $\mathrm{ReLU}$, the activation values in $a_t$ are never negative: each value falls in the range $[0, +\infty)$. A concrete extracted pair such as $[45778,\; 2.576]$ means that the entry at position 45778 in the sparse vector was among the top-$k$, and its value is 2.576.
+
+The decoder reverses this process, using the sparse coefficients to reconstruct an approximation of the original hidden state. The reconstruction formula is
+
+\begin{equation}
+\hat{h}_t = \sum_{j \in I_t} a_{t,j} \, w^{dec}_j + b_{dec}.
+\end{equation}
+
+The symbol $\hat{h}_t$ denotes the reconstructed hidden state, the SAE's best attempt at recovering the original $h_t$. For each such index $j$, the term $a_{t,j}$ is the activation value of feature $j$ (one of the values from $a_t$), and $w^{dec}_j$ is the $j$-th decoder column, a vector of the same dimensionality as the original hidden state that represents the ``direction'' in hidden-state space associated with feature $j$. Multiplying $a_{t,j}$ by $w^{dec}_j$ scales that direction by the activation value. The term $b_{dec}$ is the decoder bias, a single vector added at the end to account for baseline information shared across all inputs (the same bias that was subtracted during centering). This formula shows directly why the activation value matters: it is the scalar coefficient multiplying the decoder direction $w^{dec}_j$, so a larger activation value means a stronger contribution of that feature's direction to the reconstructed hidden state. During training, the SAE's encoder and decoder parameters ($W_{enc}$, $b_{enc}$, the decoder columns $w^{dec}_j$, and $b_{dec}$) are jointly optimized. The system learns encoder and decoder parameters such that the sparse codes preserve enough information to recover the original hidden states.
+
+Once a trained SAE has identified interpretable features, intervention modifies selected activation values during text generation to test their causal role. Multiple types of intervention can be used, and a simple and intuitive add intervention is implemented in this study. In add intervention, for a target feature indexed by $k$ and a chosen intervention value $v=10$, the operation at a token is
+
+\begin{equation}
+a'_{t,k} = a_{t,k} + v.
+\end{equation}
+
+The symbol $a'_{t,k}$ denotes the modified activation, and $a_{t,k}$ is the original activation of feature $k$ at token position $t$. The value $v$ is the amount added. After modifying the activation values, reconstruction is recomputed with the edited coefficients:
+
+\begin{equation}
+\hat{h}'_t = \sum_{j \in I'_t} a'_{t,j} \, w^{dec}_j + b_{dec}.
+\end{equation}
+
+This formula is identical in structure to the original reconstruction formula, except that the active set is now $I'_t$ (which may differ from $I_t$ if the intervention added a previously inactive feature or zeroed out an active one) and the coefficients are the modified values $a'_{t,j}$.
+
+For add intervention on a single feature that was already active, the net change in the reconstructed hidden state is approximately
+
+\begin{equation}
+\Delta \hat{h}_t \approx v \, w^{dec}_k.
+\end{equation}
+
+$\Delta$ denotes a difference, so $\Delta \hat{h}_t$ is the vector by which the reconstructed hidden state shifted. This shift equals the intervention value $v$ multiplied by the decoder direction $w^{dec}_k$ of the targeted feature, meaning the hidden state is pushed along exactly one interpretable direction by a controlled amount.
+
+This makes the full propagation path explicit. Intervention first edits sparse coefficients in the SAE latent space. Edited coefficients then change the reconstructed hidden state at the layer where the SAE is hooked. Downstream transformer layers consume this changed hidden state, which alters the logits (the raw scores assigned to every possible next token), which in turn shifts the probability distribution over candidate tokens, which finally changes the sampled output text. The output difference is therefore a causal consequence of coefficient-level perturbation.
+
+\endgroup
+
+\newpage
+
+% Re-apply tight spacing for table-based appendix sections.
+\titlespacing*{\section}{0pt}{0pt}{-1.4\baselineskip}%
+\section{}
 \begingroup
 % Appendix tables should not use the main "Table <chapter>-<n>" numbering.
 % Desired caption heading: "Appendix <section> Complete UST Tag Set".
@@ -87,10 +151,8 @@ ADD & COM (Comparison adjuncts) & ADD & MOD (Modification markers) \\
 
 \endgroup
 
-\begingroup
-
 \section{}
-
+\begingroup
 \renewcommand{\tablename}{Appendix}
 \renewcommand{\thetable}{\arabic{section}}
 % Override the global label separator (default is two spaces in the template).
@@ -117,179 +179,149 @@ ADD & COM (Comparison adjuncts) & ADD & MOD (Modification markers) \\
 \bottomrule
 \endlastfoot
 
-QUE & $<0.001$ & $<0.001$ & $<0.001$ & 0.03 & 0.08 & 0.08 \\
-DEF & $<0.001$ & $<0.001$ & $<0.001$ & 0.02 & 0.07 & 0.07 \\
-EMP & $<0.001$ & $<0.001$ & $<0.001$ & 0.06 & 0.11 & 0.11 \\
-HAS & $<0.001$ & $<0.001$ & $<0.001$ & 0.04 & 0.11 & 0.11 \\
-PRO & $<0.001$ & $<0.001$ & $<0.001$ & 0.01 & 0.04 & 0.03 \\
-REF & $<0.01$ & $<0.001$ & $<0.001$ & 0.08 & 0.15 & 0.15 \\
-COL & $<0.001$ & $>0.05$ & $>0.05$ & 0.37 & 0.09 & 0.07 \\
-INT & $<0.001$ & $<0.001$ & $<0.001$ & 0.01 & 0.04 & 0.04 \\
-IST & $<0.001$ & $<0.001$ & $<0.001$ & 0.01 & 0.03 & 0.03 \\
-PRI & $>0.05$ & $>0.05$ & $>0.05$ & 0.03 & 0.02 & 0.01 \\
-QUC & $<0.001$ & $<0.001$ & $<0.001$ & 0.00 & 0.02 & 0.02 \\
-QUV & $<0.001$ & $<0.001$ & $<0.001$ & 0.01 & 0.04 & 0.04 \\
-SST & $<0.001$ & $<0.001$ & $<0.05$ & 0.01 & 0.01 & 0.01 \\
-EQU & $<0.001$ & $<0.001$ & $<0.01$ & 0.03 & 0.04 & 0.02 \\
-MOR & $<0.001$ & $<0.001$ & $<0.001$ & 0.01 & 0.06 & 0.06 \\
-ORD & $<0.001$ & $<0.001$ & $<0.001$ & 0.01 & 0.03 & 0.03 \\
-TOP & $<0.001$ & $<0.001$ & $<0.001$ & 0.01 & 0.05 & 0.04 \\
-APP & $<0.001$ & $<0.001$ & $<0.001$ & 0.01 & 0.03 & 0.02 \\
-BUT & $<0.05$ & $<0.001$ & $<0.001$ & 0.01 & 0.05 & 0.05 \\
-COO & $<0.001$ & $<0.001$ & $<0.001$ & 0.05 & 0.03 & 0.02 \\
-DXP & $<0.001$ & $<0.001$ & $<0.001$ & 0.07 & 0.08 & 0.06 \\
-DXT & $<0.001$ & $<0.001$ & $<0.001$ & 0.03 & 0.06 & 0.05 \\
-EXG & $<0.001$ & $<0.001$ & $<0.001$ & 0.01 & 0.03 & 0.03 \\
-EXS & $<0.001$ & $<0.001$ & $>0.05$ & 0.01 & 0.02 & 0.00 \\
-EXT & $>0.05$ & $<0.001$ & $<0.001$ & 0.00 & 0.02 & 0.02 \\
-ALT & $<0.001$ & $<0.001$ & $>0.05$ & 0.05 & 0.05 & 0.01 \\
-AND & $<0.001$ & $<0.001$ & $<0.01$ & 0.00 & 0.02 & 0.01 \\
-DIS & $<0.001$ & $>0.05$ & $>0.05$ & 0.01 & 0.01 & 0.01 \\
-IMP & $<0.001$ & $<0.001$ & $>0.05$ & 0.02 & 0.03 & 0.00 \\
-XCL & $<0.001$ & $<0.001$ & $<0.001$ & 0.01 & 0.04 & 0.04 \\
-NEC & $<0.001$ & $<0.001$ & $<0.001$ & 0.02 & 0.06 & 0.06 \\
-NOT & $<0.001$ & $<0.001$ & $<0.001$ & 0.01 & 0.06 & 0.06 \\
-POS & $<0.001$ & $<0.001$ & $<0.001$ & 0.03 & 0.10 & 0.10 \\
-ART & $<0.001$ & $<0.001$ & $<0.001$ & 0.01 & 0.07 & 0.07 \\
-GEO & $<0.001$ & $<0.05$ & $<0.001$ & 0.06 & 0.10 & 0.10 \\
-GPE & $<0.001$ & $<0.001$ & $<0.001$ & 0.04 & 0.11 & 0.11 \\
-GPO & $<0.001$ & $>0.05$ & $>0.05$ & 0.01 & 0.02 & 0.01 \\
-HAP & $<0.001$ & $<0.05$ & $<0.05$ & 0.19 & 0.14 & 0.14 \\
-LIT & $<0.001$ & $>0.05$ & $>0.05$ & 0.44 & 0.16 & 0.16 \\
-ORG & $<0.001$ & $<0.001$ & $<0.001$ & 0.02 & 0.07 & 0.07 \\
-PER & $<0.001$ & $<0.001$ & $<0.001$ & 0.01 & 0.06 & 0.06 \\
-UOM & $<0.001$ & $<0.001$ & $<0.001$ & 0.04 & 0.11 & 0.11 \\
-CLO & $<0.001$ & $<0.01$ & $<0.001$ & 0.34 & 0.26 & 0.26 \\
-DEC & $>0.05$ & $<0.001$ & $<0.001$ & 0.23 & 0.25 & 0.25 \\
-DOM & $<0.05$ & $<0.001$ & $<0.001$ & 0.13 & 0.25 & 0.25 \\
-DOW & $<0.001$ & $<0.01$ & $<0.001$ & 0.14 & 0.15 & 0.15 \\
-MOY & $<0.05$ & $<0.001$ & $<0.001$ & 0.14 & 0.26 & 0.26 \\
-YOC & $<0.001$ & $<0.001$ & $<0.001$ & 0.17 & 0.27 & 0.27 \\
-FUT & $<0.001$ & $<0.01$ & $<0.001$ & 0.01 & 0.03 & 0.03 \\
-NOW & $<0.001$ & $<0.001$ & $<0.001$ & 0.05 & 0.04 & 0.04 \\
-PFT & $<0.001$ & $<0.001$ & $<0.001$ & 0.02 & 0.07 & 0.06 \\
-PRG & $<0.001$ & $>0.05$ & $>0.05$ & 0.21 & 0.07 & 0.07 \\
-CON & $<0.001$ & $<0.001$ & $<0.001$ & 0.00 & 0.02 & 0.02 \\
-GRP & $<0.001$ & $<0.001$ & $<0.001$ & 0.01 & 0.05 & 0.05 \\
-ROL & $<0.001$ & $<0.001$ & $<0.001$ & 0.01 & 0.04 & 0.04 \\
+QUE & <0.001 & <0.001 & <0.001 & 0.03 & 0.08 & 0.08 \\
+DEF & <0.001 & <0.001 & <0.001 & 0.02 & 0.07 & 0.07 \\
+EMP & <0.001 & <0.001 & <0.001 & 0.06 & 0.11 & 0.11 \\
+HAS & <0.001 & <0.001 & <0.001 & 0.04 & 0.11 & 0.11 \\
+PRO & <0.001 & <0.001 & <0.001 & 0.01 & 0.04 & 0.03 \\
+REF & <0.01 & <0.001 & <0.001 & 0.08 & 0.15 & 0.15 \\
+COL & <0.001 & >0.05 & >0.05 & 0.37 & 0.09 & 0.07 \\
+INT & <0.001 & <0.001 & <0.001 & 0.01 & 0.04 & 0.04 \\
+IST & <0.001 & <0.001 & <0.001 & 0.01 & 0.03 & 0.03 \\
+PRI & >0.05 & >0.05 & >0.05 & 0.03 & 0.02 & 0.01 \\
+QUC & <0.001 & <0.001 & <0.001 & 0.00 & 0.02 & 0.02 \\
+QUV & <0.001 & <0.001 & <0.001 & 0.01 & 0.04 & 0.04 \\
+SST & <0.001 & <0.001 & <0.05 & 0.01 & 0.01 & 0.01 \\
+EQU & <0.001 & <0.001 & <0.01 & 0.03 & 0.04 & 0.02 \\
+MOR & <0.001 & <0.001 & <0.001 & 0.01 & 0.06 & 0.06 \\
+ORD & <0.001 & <0.001 & <0.001 & 0.01 & 0.03 & 0.03 \\
+TOP & <0.001 & <0.001 & <0.001 & 0.01 & 0.05 & 0.04 \\
+APP & <0.001 & <0.001 & <0.001 & 0.01 & 0.03 & 0.02 \\
+BUT & <0.05 & <0.001 & <0.001 & 0.01 & 0.05 & 0.05 \\
+COO & <0.001 & <0.001 & <0.001 & 0.05 & 0.03 & 0.02 \\
+DXP & <0.001 & <0.001 & <0.001 & 0.07 & 0.08 & 0.06 \\
+DXT & <0.001 & <0.001 & <0.001 & 0.03 & 0.06 & 0.05 \\
+EXG & <0.001 & <0.001 & <0.001 & 0.01 & 0.03 & 0.03 \\
+EXS & <0.001 & <0.001 & >0.05 & 0.01 & 0.02 & 0.00 \\
+EXT & >0.05 & <0.001 & <0.001 & 0.00 & 0.02 & 0.02 \\
+ALT & <0.001 & <0.001 & >0.05 & 0.05 & 0.05 & 0.01 \\
+AND & <0.001 & <0.001 & <0.01 & 0.00 & 0.02 & 0.01 \\
+DIS & <0.001 & >0.05 & >0.05 & 0.01 & 0.01 & 0.01 \\
+IMP & <0.001 & <0.001 & >0.05 & 0.02 & 0.03 & 0.00 \\
+XCL & <0.001 & <0.001 & <0.001 & 0.01 & 0.04 & 0.04 \\
+NEC & <0.001 & <0.001 & <0.001 & 0.02 & 0.06 & 0.06 \\
+NOT & <0.001 & <0.001 & <0.001 & 0.01 & 0.06 & 0.06 \\
+POS & <0.001 & <0.001 & <0.001 & 0.03 & 0.10 & 0.10 \\
+ART & <0.001 & <0.001 & <0.001 & 0.01 & 0.07 & 0.07 \\
+GEO & <0.001 & <0.05 & <0.001 & 0.06 & 0.10 & 0.10 \\
+GPE & <0.001 & <0.001 & <0.001 & 0.04 & 0.11 & 0.11 \\
+GPO & <0.001 & >0.05 & >0.05 & 0.01 & 0.02 & 0.01 \\
+HAP & <0.001 & <0.05 & <0.05 & 0.19 & 0.14 & 0.14 \\
+LIT & <0.001 & >0.05 & >0.05 & 0.44 & 0.16 & 0.16 \\
+ORG & <0.001 & <0.001 & <0.001 & 0.02 & 0.07 & 0.07 \\
+PER & <0.001 & <0.001 & <0.001 & 0.01 & 0.06 & 0.06 \\
+UOM & <0.001 & <0.001 & <0.001 & 0.04 & 0.11 & 0.11 \\
+CLO & <0.001 & <0.01 & <0.001 & 0.34 & 0.26 & 0.26 \\
+DEC & >0.05 & <0.001 & <0.001 & 0.23 & 0.25 & 0.25 \\
+DOM & <0.05 & <0.001 & <0.001 & 0.13 & 0.25 & 0.25 \\
+DOW & <0.001 & <0.01 & <0.001 & 0.14 & 0.15 & 0.15 \\
+MOY & <0.05 & <0.001 & <0.001 & 0.14 & 0.26 & 0.26 \\
+YOC & <0.001 & <0.001 & <0.001 & 0.17 & 0.27 & 0.27 \\
+FUT & <0.001 & <0.01 & <0.001 & 0.01 & 0.03 & 0.03 \\
+NOW & <0.001 & <0.001 & <0.001 & 0.05 & 0.04 & 0.04 \\
+PFT & <0.001 & <0.001 & <0.001 & 0.02 & 0.07 & 0.06 \\
+PRG & <0.001 & >0.05 & >0.05 & 0.21 & 0.07 & 0.07 \\
+CON & <0.001 & <0.001 & <0.001 & 0.00 & 0.02 & 0.02 \\
+GRP & <0.001 & <0.001 & <0.001 & 0.01 & 0.05 & 0.05 \\
+ROL & <0.001 & <0.001 & <0.001 & 0.01 & 0.04 & 0.04 \\
 \end{buptlongtable}
-
-
-
-
 
 \endgroup
 
 
+\newpage
+\section{}
+\begingroup
+\renewcommand{\tablename}{Appendix}
+\renewcommand{\thetable}{\arabic{section}}
+% Override the global label separator (default is two spaces in the template).
+\captionsetup{labelsep=space}
 
-% \begin{bupttable}{Features based on viewer behavior}{crowdwisdom2}
-%     \begin{tabular}{l|l|l}
-%         \hline \textbf{Feature} & \textbf{Description} & \textbf{Format and Theoretical Range}\\
-%         \hline Likes & Number of likes on Weibo & Numerical, $\mathbb{N}$ \\
-%         \hline Comments & Number of comments on Weibo & Numerical, $\mathbb{N}$ \\
-%         \hline Reposts & Number of reposts on Weibo & Numerical, $\mathbb{N}$ \\
-%         \hline
-%     \end{tabular}
-% \end{bupttable}
+\begin{buptlongtable}{
+  c c c c c
+}{Tag frequency and Mean Positions}{tab:tag_counts}
+\toprule
+\textbf{Tag} & \textbf{Freq. (C)} & \textbf{Freq. (E)} & \textbf{Mean Pos. (C)} & \textbf{Mean Pos. (E)} \\
+\midrule
+\endfirsthead
 
-% \section{Supplementary Data 2}
-% \begin{bupttable}{Complex features based on viewer behavior}{complexcrowdwisdom2}
-%     \begin{tabular}{l|l|l|l}
-% 		\hline
-%         \multicolumn{1}{c|}{\multirow{2}{*}{\textbf{Category}}} & \multicolumn{1}{c|}{\multirow{2}{*}{\textbf{Feature}}} & \multicolumn{2}{c}{\textbf{Unknown Header}} \\
-%         \cline{3-4}
-%          & & \multicolumn{1}{c|}{\textbf{Description}} & \multicolumn{1}{c}{\textbf{Format and Theoretical Range}} \\
-% 		\hline
-%         \multirow{3}{*}{Normal Interaction} & Likes & Number of likes & Numerical, $\mathbb{N}$ \\
-% 		\cline{2-4}
-%          & Comments & Number of comments & Numerical, $\mathbb{N}$ \\
-% 		\cline{2-4}
-%          & Reposts & Number of reposts & Numerical, $\mathbb{N}$ \\
-% 		\hline
-%         Abnormal Interaction & Envy & Number of envies & Numerical, $\mathbb{N}$ \\
-%         \hline
-%     \end{tabular}
-% \end{bupttable}
+% \multicolumn{5}{c}{\footnotesize{\tablename~\thetable\ --- Continued}} \\
+% \toprule
+% \textbf{Tag} & \textbf{Count ToRCH} & \textbf{Count CROWN} & \textbf{Mean Pos ToRCH} & \textbf{Mean Pos CROWN} \\
+% \midrule
+\endhead
 
-% \buptfigure[width=0.15\textheight]{pictures/autoencoder}{Autoencoder Structure}{autoencoder}
+% \midrule
+% \multicolumn{5}{r}{\footnotesize{(Continued on next page)}} \\
+\endfoot
 
-% \begin{lstlisting}[language=Python, caption=Subtraction, label=minus, tabsize=2]  
-% def minusFunc(a, b):
-% 	return a - b 
-% \end{lstlisting}  
+\bottomrule
+\endlastfoot
 
-% \begin{equation}
-% \label{PCA_goal}
-% \begin{aligned}
-% \max_{\substack{\bm{W}}}  &  tr(\bm{W}^\mathrm{T}\bm{X}\bm{X}^ \mathrm{T}\bm{W})
-% \end{aligned}
-% \end{equation}
-
-% \section{Mathematical Symbols}
-% \begin{center}
-% 	\begin{tabular}{ccc}
-% 		\multicolumn{2}{c}{\textbf{Numbers and Arrays}} \\
-% 		\\
-% 		$a$ & Scalar (integer or real number)\\
-% 		$\bm{a}$ & Vector\\
-% 		$dim()$ & Dimension of vector\\
-% 		$\bm{A}$ & Matrix\\
-% 		$\bm{A}^\mathrm{T}$ & Transpose of matrix $\textbf{A}$\\
-% 		$\bm{I}$ & Identity matrix (dimension depends on context) \\
-%  		$diag(\bm{a})$ & Diagonal matrix with diagonal elements determined by vector $\bm{a}$ \\
-
-% 	\end{tabular}
-% \end{center}
-
-% % Translated Article
-% \newpage\backmatter
-% \thispagestyle{empty}
-% \phantomsection\addcontentsline{toc}{chapter}{Foreign Materials}
-% % Original first page, PDF scale 0.95
-% \includepdf[pages=1, scale=0.95, pagecommand=\begin{center}\translationtitlefont{Foreign Materials}\end{center}]{docs/translation.pdf}
-% % Remaining pages
-% \includepdf[pages=2-, scale=0.95]{docs/translation.pdf}
-
-% % Translation
-% \setcounter{chapter}{0}
-% \renewcommand{\thefigure}{~Trans-\arabic{chapter}-\arabic{figure}~}
-% \renewcommand{\theequation}{~Trans-\arabic{chapter}-\arabic{equation}~}
-% \renewcommand{\thetable}{~Trans-\arabic{chapter}-\arabic{table}~}
-% \renewcommand{\thelstlisting}{~Trans-\arabic{chapter}-\arabic{lstlisting}~}
-
-% \begin{center}
-% \phantomsection\addcontentsline{toc}{chapter}{Translation}
-% \translationtitlefont{Translation}
-% \end{center}
-% \vspace{8mm}
-% \thispagestyle{empty}
-
-
-% \begin{center}
-% \sanhao\heiti\textbf{The Spread of True and False News Online}
-
-% \xiaosihao\songti{Soroush Vosoughi, Deb Roy, Sinan Aral}
-
-% \xiaosihao\songti{Massachusetts Institute of Technology}
-% \end{center}
-
-% \songti{}
-% \begingroup 
-% \let\clearpage\relax
-% \let\cleardoublepage\relax
-
-% \chapter*{Chapter 1 Overview}
-% \newtranschapter
-
-% \section*{1.1 Overview}
-% Foundational theories in decision making, cooperation, communication, and markets all view the conceptualization of truth or accuracy as central to almost all human endeavor. Yet, both true and false information spread rapidly online. Defining what is true and what is false has become a common political strategy, rather than a debate based on agreed-upon facts. Our economy is not immune to the spread of disinformation. False rumors can affect stock prices and major investment movements...
-
-% (Placeholder text for translation...)
-
-% \newpage 
-% \chapter*{Chapter 2 I don't know what this is}
-% \newtranschapter
-
-% New social networking technologies have increased the speed and scale of information dissemination, but they have also facilitated the spread of misinformation...
-
-% \endgroup
+QUE & 6087 & 6469 & 0.65 & 0.57 \\
+DEF & 5539 & 60288 & 0.39 & 0.46 \\
+EMP & 1187 & 855 & 0.60 & 0.49 \\
+HAS & 308 & 20167 & 0.41 & 0.52 \\
+PRO & 29922 & 53930 & 0.43 & 0.40 \\
+REF & 1201 & 1348 & 0.48 & 0.63 \\
+COL & 212 & 12 & 0.52 & 0.59 \\
+INT & 4800 & 2927 & 0.54 & 0.50 \\
+IST & 60978 & 73776 & 0.50 & 0.53 \\
+PRI & 240 & 233 & 0.44 & 0.44 \\
+QUC & 29374 & 13951 & 0.48 & 0.51 \\
+QUV & 4615 & 3763 & 0.46 & 0.42 \\
+SST & 13117 & 5255 & 0.54 & 0.55 \\
+EQU & 2637 & 17194 & 0.51 & 0.53 \\
+MOR & 2783 & 4933 & 0.60 & 0.54 \\
+ORD & 2673 & 2047 & 0.41 & 0.44 \\
+TOP & 1596 & 2256 & 0.52 & 0.47 \\
+APP & 9013 & 14899 & 0.48 & 0.51 \\
+BUT & 5310 & 4982 & 0.41 & 0.36 \\
+COO & 90167 & 10848 & 0.47 & 0.46 \\
+DXP & 27224 & 1086 & 0.45 & 0.51 \\
+DXT & 16022 & 2677 & 0.35 & 0.39 \\
+EXG & 2893 & 21693 & 0.49 & 0.51 \\
+EXS & 170161 & 44135 & 0.52 & 0.53 \\
+EXT & 14424 & 14456 & 0.52 & 0.50 \\
+ALT & 7929 & 5792 & 0.48 & 0.48 \\
+AND & 20712 & 39707 & 0.53 & 0.54 \\
+DIS & 1646 & 33182 & 0.49 & 0.50 \\
+IMP & 1329 & 2300 & 0.32 & 0.31 \\
+XCL & 2341 & 1204 & 0.48 & 0.44 \\
+NEC & 3907 & 1957 & 0.49 & 0.43 \\
+NOT & 14610 & 11902 & 0.53 & 0.47 \\
+POS & 4008 & 5555 & 0.55 & 0.44 \\
+ART & 6219 & 9732 & 0.46 & 0.53 \\
+GEO & 1053 & 133 & 0.45 & 0.55 \\
+GPE & 13303 & 6675 & 0.44 & 0.54 \\
+GPO & 320 & 1102 & 0.50 & 0.51 \\
+HAP & 379 & 40 & 0.40 & 0.54 \\
+LIT & 6 & 39 & 0.45 & 0.29 \\
+ORG & 5361 & 12622 & 0.39 & 0.45 \\
+PER & 15951 & 14414 & 0.33 & 0.39 \\
+UOM & 27819 & 3534 & 0.50 & 0.61 \\
+CLO & 251 & 20 & 0.39 & 0.65 \\
+DEC & 223 & 209 & 0.26 & 0.51 \\
+DOM & 873 & 765 & 0.30 & 0.55 \\
+DOW & 65 & 603 & 0.36 & 0.50 \\
+MOY & 1199 & 1079 & 0.23 & 0.49 \\
+YOC & 2127 & 2355 & 0.25 & 0.52 \\
+FUT & 1046 & 5108 & 0.48 & 0.44 \\
+NOW & 573 & 12753 & 0.38 & 0.42 \\
+PFT & 16704 & 1039 & 0.54 & 0.48 \\
+PRG & 5040 & 22 & 0.50 & 0.43 \\
+CON & 201428 & 175974 & 0.54 & 0.56 \\
+GRP & 20877 & 8737 & 0.54 & 0.59 \\
+ROL & 22343 & 19941 & 0.45 & 0.49 \\
+\end{buptlongtable}
+\endgroup
