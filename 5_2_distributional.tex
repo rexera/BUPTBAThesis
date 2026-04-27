@@ -1,0 +1,469 @@
+\section{Distributional Universals and Specificties}
+
+%% 这一部分，从发现的55个tag当中拆分有价值的几个顶层categories，分别阐述。数据——统计检验——图表——例句——解释——结合既有理论讨论。就不用把appendix一股脑堆一起，也可以凑一下正文的页数。
+%% 这里势必有一些是之前的工作讨论到的，也有没有讨论过的，这样就比较合理。
+%% 最后的最后，阐述一下你的语言观：人驱概率分布系统。我们理解word order就应该从……的角度去理解。
+%% 只是整体的趋势，无法刻画细粒度的信息组织。
+%% 有反例。举出一些，然后承认语用在其中的作用。
+
+
+\subsection{Statistical Testing: Typological Disparities and the Pareto Principle}
+
+To examine the intra-sentence relative position distributions of English and Chinese UST chunks, this study employed a triple statistical testing framework: Log-Likelihood Ratio (LLR) tests to measure differences in chunk representativeness, Kolmogorov-Smirnov (KS) tests to evaluate variances in probability distribution shapes, and Mann-Whitney U (MWU) tests to assess positional order discrepancies.
+
+Statistical results in Table \ref{tab:tag_test} indicate that the vast majority of chunk tags achieved statistical significance ($p < .05$) across almost all tests (LLR: 94.55\%, KS: 89.09\%, MWU: 83.64\%). English and Chinese exhibit significant quantitative differences in overall distributional patterns, probability distribution shapes (e.g., dispersion, multimodality, skewness), and intra-sentence positional preferences for nearly all functional chunks, securely characterizing them as typologically distinct. Figure \ref{fig:distribution_diff} shows the chunks with typical positional distribution differences.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\textwidth]{figures/EDA/different_category_grid.pdf}
+    \caption{Chunks with typical differences in positional distribution}
+    \label{fig:distribution_diff}
+\end{figure}
+
+\begingroup
+% Temporary: force single spacing for this table only.
+\renewcommand{\arraystretch}{1.0}
+\linespread{1.0}\selectfont
+% Override the global label separator (default is two spaces in the template).
+\captionsetup{labelsep=space}
+
+\begin{buptlongtable}{
+  c c c c c c c
+}{Statistical tests and effect sizes of tag distributions}{tab:tag_test}
+\toprule
+\textbf{Tag} & \textbf{LLR} ($p$) & \textbf{KS} ($p$) & \textbf{MWU} ($p$) & \textbf{JSD} & \textbf{Wasserstein} & \textbf{Position} \\
+\midrule
+\endfirsthead
+
+% \multicolumn{7}{c}{\footnotesize{\tablename~\thetable\ --- Continued}} \\
+% \toprule
+% \textbf{Tag} & \textbf{LLR} ($p$) & \textbf{KS} ($p$) & \textbf{MWU} ($p$) & \textbf{JSD} & \textbf{Wasserstein} & \textbf{Pos-Diff} \\
+% \midrule
+\endhead
+
+% \midrule
+% \multicolumn{7}{r}{\footnotesize{(Continued on next page)}} \\
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+QUE & <0.001 & <0.001 & <0.001 & 0.03 & 0.08 & 0.08 \\
+DEF & <0.001 & <0.001 & <0.001 & 0.02 & 0.07 & 0.07 \\
+EMP & <0.001 & <0.001 & <0.001 & 0.06 & 0.11 & 0.11 \\
+HAS & <0.001 & <0.001 & <0.001 & 0.04 & 0.11 & 0.11 \\
+PRO & <0.001 & <0.001 & <0.001 & 0.01 & 0.04 & 0.03 \\
+REF & <0.01 & <0.001 & <0.001 & 0.08 & 0.15 & 0.15 \\
+COL & <0.001 & >0.05 & >0.05 & 0.37 & 0.09 & 0.07 \\
+INT & <0.001 & <0.001 & <0.001 & 0.01 & 0.04 & 0.04 \\
+IST & <0.001 & <0.001 & <0.001 & 0.01 & 0.03 & 0.03 \\
+PRI & >0.05 & >0.05 & >0.05 & 0.03 & 0.02 & 0.01 \\
+QUC & <0.001 & <0.001 & <0.001 & 0.00 & 0.02 & 0.02 \\
+QUV & <0.001 & <0.001 & <0.001 & 0.01 & 0.04 & 0.04 \\
+SST & <0.001 & <0.001 & <0.05 & 0.01 & 0.01 & 0.01 \\
+EQU & <0.001 & <0.001 & <0.01 & 0.03 & 0.04 & 0.02 \\
+MOR & <0.001 & <0.001 & <0.001 & 0.01 & 0.06 & 0.06 \\
+ORD & <0.001 & <0.001 & <0.001 & 0.01 & 0.03 & 0.03 \\
+TOP & <0.001 & <0.001 & <0.001 & 0.01 & 0.05 & 0.04 \\
+APP & <0.001 & <0.001 & <0.001 & 0.01 & 0.03 & 0.02 \\
+BUT & <0.05 & <0.001 & <0.001 & 0.01 & 0.05 & 0.05 \\
+COO & <0.001 & <0.001 & <0.001 & 0.05 & 0.03 & 0.02 \\
+DXP & <0.001 & <0.001 & <0.001 & 0.07 & 0.08 & 0.06 \\
+DXT & <0.001 & <0.001 & <0.001 & 0.03 & 0.06 & 0.05 \\
+EXG & <0.001 & <0.001 & <0.001 & 0.01 & 0.03 & 0.03 \\
+EXS & <0.001 & <0.001 & >0.05 & 0.01 & 0.02 & 0.00 \\
+EXT & >0.05 & <0.001 & <0.001 & 0.00 & 0.02 & 0.02 \\
+ALT & <0.001 & <0.001 & >0.05 & 0.05 & 0.05 & 0.01 \\
+AND & <0.001 & <0.001 & <0.01 & 0.00 & 0.02 & 0.01 \\
+DIS & <0.001 & >0.05 & >0.05 & 0.01 & 0.01 & 0.01 \\
+IMP & <0.001 & <0.001 & >0.05 & 0.02 & 0.03 & 0.00 \\
+XCL & <0.001 & <0.001 & <0.001 & 0.01 & 0.04 & 0.04 \\
+NEC & <0.001 & <0.001 & <0.001 & 0.02 & 0.06 & 0.06 \\
+NOT & <0.001 & <0.001 & <0.001 & 0.01 & 0.06 & 0.06 \\
+POS & <0.001 & <0.001 & <0.001 & 0.03 & 0.10 & 0.10 \\
+ART & <0.001 & <0.001 & <0.001 & 0.01 & 0.07 & 0.07 \\
+GEO & <0.001 & <0.05 & <0.001 & 0.06 & 0.10 & 0.10 \\
+GPE & <0.001 & <0.001 & <0.001 & 0.04 & 0.11 & 0.11 \\
+GPO & <0.001 & >0.05 & >0.05 & 0.01 & 0.02 & 0.01 \\
+HAP & <0.001 & <0.05 & <0.05 & 0.19 & 0.14 & 0.14 \\
+LIT & <0.001 & >0.05 & >0.05 & 0.44 & 0.16 & 0.16 \\
+ORG & <0.001 & <0.001 & <0.001 & 0.02 & 0.07 & 0.07 \\
+PER & <0.001 & <0.001 & <0.001 & 0.01 & 0.06 & 0.06 \\
+UOM & <0.001 & <0.001 & <0.001 & 0.04 & 0.11 & 0.11 \\
+CLO & <0.001 & <0.01 & <0.001 & 0.34 & 0.26 & 0.26 \\
+DEC & >0.05 & <0.001 & <0.001 & 0.23 & 0.25 & 0.25 \\
+DOM & <0.05 & <0.001 & <0.001 & 0.13 & 0.25 & 0.25 \\
+DOW & <0.001 & <0.01 & <0.001 & 0.14 & 0.15 & 0.15 \\
+MOY & <0.05 & <0.001 & <0.001 & 0.14 & 0.26 & 0.26 \\
+YOC & <0.001 & <0.001 & <0.001 & 0.17 & 0.27 & 0.27 \\
+FUT & <0.001 & <0.01 & <0.001 & 0.01 & 0.03 & 0.03 \\
+NOW & <0.001 & <0.001 & <0.001 & 0.05 & 0.04 & 0.04 \\
+PFT & <0.001 & <0.001 & <0.001 & 0.02 & 0.07 & 0.06 \\
+PRG & <0.001 & >0.05 & >0.05 & 0.21 & 0.07 & 0.07 \\
+CON & <0.001 & <0.001 & <0.001 & 0.00 & 0.02 & 0.02 \\
+GRP & <0.001 & <0.001 & <0.001 & 0.01 & 0.05 & 0.05 \\
+ROL & <0.001 & <0.001 & <0.001 & 0.01 & 0.04 & 0.04 \\
+\end{buptlongtable}
+\endgroup
+
+
+
+
+Furthermore, we constructed three effect sizes based on intra-sentence relative positions: Jensen-Shannon Divergence (JSD) for distribution shapes, Wasserstein distance for optimal transport costs across distributions, and Mean Relative Position Difference for average positional shifts. Analysis of these metrics in Table \ref{tab:tag_test} unveiled a Pareto principle governing English-Chinese word order differences (see Figure \ref{fig:pareto_distribution}). The distributions of all three effect sizes exhibit pronounced long-tail characteristics. Approximately 80\% of the tags, despite demonstrating statistical significance, manifest marginal metric differences (e.g., General Concepts ``CON'' yield a JSD of merely 0.0027). Substantial word order shifts remain heavily concentrated within the remaining 20\% of the tags (e.g., Years ``YOC'' yield a JSD of 0.172). Consequently, the overall word order divergence profile between the two languages is primarily driven by macro-level positional shifts of a few core functional chunks, whereas the majority of chunks lack concentrated spatial variances. To this end, Figure \ref{fig:distribution_sim} shows the chunks with similar positional distribution patterns.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\textwidth]{figures/EDA/combined_rankings.pdf}
+    \caption{Pareto effect of chunk distribution discrepancies}
+    \label{fig:pareto_distribution}
+\end{figure}
+
+Beyond core syntactic components, this study identified noticeable distributional discrepancies among peripheral semantic constituents rarely focalized in traditional word order literature, including Reflexive Pronouns (REF), Habitual/Progressive Aspects (HAP), and Emphasizers (EMP). While conventionally excluded from core structural debates, empirical data corroborates their systematic linear positional deviations across English and Chinese sentences, warranting extended investigations centered strictly on informational structuring and cognitive pragmatics.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\textwidth]{figures/EDA/similar_category_grid.pdf}
+    \caption{Chunks with similarities in positional distribution}
+    \label{fig:distribution_sim}
+\end{figure}
+
+These findings collectively position this study within and against the established typological characterization of English and Chinese. Greenberg's (\citeyear{greenberg_universals_1963}) Implicational Universals classify both languages under the same SVO surface type, yet systematic divergences in NP-internal modification, adverbial placement, and clause ordering have long been acknowledged \cite{dryer_world_2013, comrie_linguistic_1988}. The present results extend and quantify this asymmetry at the semantic-functional level: even when both languages share basic constituent order, the underlying informational organization differs significantly across nearly all chunk categories. This confirms that typological identity at the clause level does not entail distributional equivalence at the informational level, a gap that formal typology has been unable to address due to its reliance on syntactic categories rather than semantic-functional units \cite{song_word_2012, zh-xu_types_1988}.
+
+The Pareto distribution further illuminates why prior corpus-based E-C word order research has remained concentrated on a narrow set of focal constructions: temporal and spatial adverbials \cite{zh-li_ordering_2020, zh-wang_contrastive_2025}, relative clauses and NP modification \cite{zh-liu_syntactic_2008, zh-yuan_cognitive_2000}, and logical connectives \cite{zh-deng_implicational_2015}. These structures correspond precisely to the high-effect-size 20\% identified here, i.e., positional displacements large enough to be detectable through introspection or targeted construction sampling. The remaining 80\% of chunks, where effect sizes are statistically significant but practically marginal, constitute a distributional background that paradigms relying on targeted construction selection have left unanalyzed. The peripheral chunk discrepancies identified here resonate with \citet{morbiato_conceptual_2019}'s observation that pragmatic-functional principles ``bear great explanatory power as they underlie several seemingly unrelated syntactic patterns,'' yet remain systematically underrepresented in empirical research. Extending the empirical scope of word order analysis beyond traditional focal constructions thus demands a method of comprehensive semantic annotation, precisely the rationale for the UST-based framework adopted here \cite{hannay_pragmatic_1991, song_word_2012}.
+
+
+
+\subsection{Distribution Taxonomy: Shared Flexibility and Pre- vs. Post-Position}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\textwidth]{figures/EDA/distribution_cats_viz.pdf}
+    \caption{Categorization of English and Chinese chunk distribution shapes}
+    \label{fig:distribution_shape_categories}
+\end{figure}
+
+Specifically, this study classifies all chunks into six categories based on their empirical probability distribution shapes of intra-sentence relative positions: strong pre-position, weak pre-position, uniform distribution, weak post-position, strong post-position, and U-shaped distribution. Categorical statistics, as shown in Figure \ref{fig:distribution_shape_categories}, indicate that despite the afore-established overall divergences, both English and Chinese possess archetypal tags within all six classifications, with shared chunk tags coexisting identically across categories. This confirms that semantic-level word orders in both languages accommodate extensive variability ranges and structural universals, efficiently complementing and granularizing conventional typological frameworks.
+
+Significantly, 38.18\% of Chinese chunks fall exclusively into the strong pre-position distribution, consolidating statistical evidence for distinct ``background information first'' \cite{ma_contrastive_2025} and ``perception first'' \cite{zh-wang_initiation-continuation_2024} properties. Conversely, the distribution shape categories for English chunks remain relatively balanced, though 23.64\% of them manifest evident strong post-position patterns compared to Chinese. This drastic contrast in directional spatial preferences between English and Chinese chunks exhibits its highest prominence among temporal functional chunks (e.g., Dates, Years, and Eras). Beyond aggregate proportions, four contrasting distributional profiles (hereafter referred to as Profile 1-4) emerge from the data, organized by the directional opposition between the two languages' positional shape categories.
+
+(1) TIM Cluster: the most pronounced positional asymmetry concentrates in chunks exhibiting strong pre-position distributions in Chinese against uniform or post-position distributions in English. Table \ref{tab:tim_distribution} presents the distributional metrics for this group. 
+
+All five tags record position differences ($\Delta$Pos) exceeding 0.14, with Year of Century (YOC) and Month of Year (MOY) showing the largest displacements across the entire 55-tag dataset (0.27 and 0.26, respectively). Jensen-Shannon Divergence (JSD) values peak correspondingly: YOC reaches 0.17 and Decade expressions (DEC) reach 0.23, placing both within the top five across all effect size rankings. In Chinese, these temporal specificity expressions cluster at the sentence-initial zone (mean positions 0.23--0.36), consistent with the ``background information first'' linearization principle \cite{ma_contrastive_2025} and the ``perception first'' account of Chinese sentence initiation \cite{zh-wang_initiation-continuation_2024}. The corresponding English distributions span from uniform (YOC, DEC) to weak post-position (DOM), confirming a gradient of post-posing preference rather than a categorical rule and consistent with the head-initial NP and rightward adjunction properties of English \cite{dryer_world_2013, huang_more_1994}.
+
+% [EXAMPLE A: Chinese sentence with YOC/MOY in early position vs. English equivalent in mid/late position — to be inserted by author]
+% [COUNTEREXAMPLE A: Chinese sentence with temporal expression at sentence-end — to be inserted by author]
+
+\begin{bupttable}{Distributional metrics: TIM Cluster}{tab:tim_distribution}
+\begin{tabularx}{\textwidth}{@{} l >{\raggedright\arraybackslash}X r r rrr @{}}
+\toprule
+\textbf{Tag} & \textbf{Description} & \textbf{Freq. (C)} & \textbf{Freq. (E)} & \textbf{Pos. (C)} & \textbf{Pos. (E)} & $\Delta$\textbf{Pos}\\
+\midrule
+YOC & Year of century     & 2127 & 2355 & 0.25 & 0.52 & 0.27 \\
+MOY & Month of year       & 1199 & 1079 & 0.23 & 0.49 & 0.26 \\
+DEC & Decade expressions  &  223 &  209 & 0.26 & 0.51 & 0.25 \\
+DOM & Day of month        &  873 &  765 & 0.30 & 0.55 & 0.25 \\
+DOW & Day of week         &   65 &  603 & 0.36 & 0.50 & 0.14 \\
+\bottomrule
+\end{tabularx}
+\end{bupttable}
+
+\begin{buptlongtable}{@{} l >{\raggedright\arraybackslash}p{0.72\textwidth} r @{} }{Illustrative examples: TIM Cluster}{tab:tim_examples}
+\toprule
+\textbf{ID} & \textbf{Sentence} & \textbf{Position} \\
+\midrule
+\endfirsthead
+
+\endhead
+
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+P03-38 & {\setstretch{1.2}\texttt{<YOC>}1920年\texttt{</YOC>}，清政府已灭亡多时，钱家人也顺应时代，让钱钟书及其堂弟钱钟韩考取新式小学，便是东林小学。\par} & 0.00 \\
+A06-65 & {\setstretch{1.2}\texttt{<YOC>}2015年\texttt{</YOC>}，金砖国家领导人乌法会晤通过《金砖国家经济伙伴战略》，成为五国经济合作的一个里程碑。\par} & 0.00 \\
+A04AC-0 & {\setstretch{1.2}Just a month after leaving office, Donald Trump on Sunday broke with the practices of past former presidents and took on the man who beat him in the \texttt{<YOC>}2020\texttt{</YOC>} election.\par} & 0.96 \\
+R05AD-15 & {\setstretch{1.2}A beige all-in-one personal computer advertised by George Plimpton in \texttt{<YOC>}1979\texttt{</YOC>}.\par} & 1.00 \\
+L04-0 & {\setstretch{1.2}2029年4月\texttt{<DOM>}7日\texttt{</DOM>}，今天注定是值得一生铭记的日子——这是我早上一睁眼第一个冒出来的念头。\par} & 0.10 \\
+J02-11 & {\setstretch{1.2}检索日期为2019年2月\texttt{<DOM>}15日\texttt{</DOM>}，精炼后最终获得1056篇文献。\par} & 0.36 \\
+B03AE-9 & {\setstretch{1.2}Metro didn't mention the problem in its most recent annual performance report, covering the fiscal year ending June \texttt{<DOM>}30\texttt{</DOM>}, either.\par} & 0.94 \\
+F22AA-21 & {\setstretch{1.2}While much was made of the Grant Monument Association turning the tomb over to the city of New York at the dedication ceremony on April \texttt{<DOM>}27\texttt{</DOM>}, the truth was that nothing had changed.\par} & 0.75 \\
+\end{buptlongtable}
+
+{% 分组开始：所有设置仅在本组内生效，结束后自动恢复正文格式
+\vspace{-24pt}
+\raggedright\footnotesize % 先设置字号，再设置行距
+\singlespacing % 临时设置单倍行距
+\textit{Note:} ID denotes the sentence identifier in the comparable corpus, formatted as \textsc{TextCode-SentNo} (e.g., P03-38 = text P03, sentence 38). Subsequent tables follow the same format for consistency.
+\par % 关键：必须加，让行距设置对本段生效
+}% 分组结束，自动恢复正文的行距、字号、对齐方式
+\vspace{4pt}
+
+(2) Peripheral A: Chinese pre/middle vs. English post. A second group extends the Chinese pre/uniform versus English post-position pattern into pronominal, geopolitical, and quantitative semantic domains, as shown in Table \ref{tab:nontemp_distribution}. 
+
+Reflexive and reciprocal pronouns (REF) record the highest position difference among non-temporal tags (0.15), with Chinese placing them at the sentence midpoint (0.48) and English placing them in the post-verbal zone (0.63). In Chinese, reflexives such as 自己 and 彼此 function as co-referential continuators within topic chains \cite{li_topic_2004}, anchoring earlier in the linear string; in English, reflexives are syntactically bound as object arguments within the predicate, placing them structurally post-verbal. Units of measurement (UOM) show a parallel pattern: Chinese head-final NP structure embeds measure phrases before the head noun, while English head-initial structure positions them rightward \cite{dryer_world_2013}. Geo-political entities (GPE) and geographical locations (GEO) record consistent Chinese-pre / English-post alignment (position differences of 0.10 for both), compatible with the topic-prominence property of Chinese \cite{li_subject_1976}: named locations function as scene-setting frame topics and occupy pre-verbal positions in Chinese, whereas English typically realizes such information as post-verbal prepositional phrases. The comparatively small English sample for GEO ($n = 133$) is noted; its inclusion is supported by directional consistency with GPE and by significance across KS and MWU tests.
+
+\begin{bupttable}{Distributional metrics: Peripheral A}{tab:nontemp_distribution}
+\begin{tabularx}{\textwidth}{@{} l >{\raggedright\arraybackslash}X r r rrr @{}}
+\toprule
+\textbf{Tag} & \textbf{Description} & \textbf{Freq. (C)} & \textbf{Freq. (E)} & \textbf{Pos. (C)} & \textbf{Pos. (E)} & $\Delta$\textbf{Pos}\\
+\midrule
+REF & Reflexive/reciprocal pronouns & 1201  & 1348 & 0.48 & 0.63 & 0.15 \\
+UOM & Units of measurement          & 27819 & 3534 & 0.50 & 0.61 & 0.11 \\
+GPE & Geo-political entities         & 13303 & 6675 & 0.44 & 0.54 & 0.10 \\
+GEO & Geographical locations         & 1053  &  133 & 0.45 & 0.55 & 0.10 \\
+\bottomrule
+\end{tabularx}
+\end{bupttable}
+
+\begin{buptlongtable}{@{} l >{\raggedright\arraybackslash}p{0.72\textwidth} r @{} }{Illustrative examples: Peripheral A}{tab:nontemp_examples}
+\toprule
+\textbf{ID} & \textbf{Sentence} & \textbf{Position} \\
+\midrule
+\endfirsthead
+
+\endhead
+
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+A06-8 & {\setstretch{1.2}两国政治互信牢固，在涉及\texttt{<REF>}彼此\texttt{</REF>}核心利益和重大关切问题上相互坚定支持。\par} & 0.40 \\
+B16-21 & {\setstretch{1.2}于是，在扮演好\texttt{<REF>}自己\texttt{</REF>}的家长角色的同时，原梦园也开启了自我意义上的“开挂之路”：参加成人高考，考取复旦大学汉语言文学本科；一边做宿管阿姨，一边考研，及至和儿子一起考上研究生。\par} & 0.09 \\
+L01AA-104 & {\setstretch{1.2}He knew he wasn't much of a father, but what kind of mother did that to her \texttt{<REF>}own\texttt{</REF>} child?\par} & 0.90 \\
+R03AA-52 & {\setstretch{1.2}Charlie wants to climb into bed next to Dev, but he can't seem to unstick \texttt{<REF>}himself\texttt{</REF>} from the wall.\par} & 0.83 \\
+E01-10 & {\setstretch{1.2}腌制辣白菜若少了一\texttt{<UOM>}道\texttt{</UOM>}工序，味道就会发生变化，白菜洗净后控干水分，然后一分为二。\par} & 0.27 \\
+J01-7 & {\setstretch{1.2}第三\texttt{<UOM>}种\texttt{</UOM>}方式是建立基于数据驱动的计算力学方法，比如直接利用真实的材料实验数据代替材料本构模型。\par} & 0.05 \\
+B01AE-13 & {\setstretch{1.2}In Indonesia, where the Delta variant is surging, fewer than 5 \texttt{<UOM>}percent\texttt{</UOM>} of residents have received any vaccine.\par} & 0.67 \\
+K02AA-95 & {\setstretch{1.2}In the hottest part of the day, when the temperature rose above 115 \texttt{<UOM>}degrees\texttt{</UOM>}, their eyes became glassy and unfocused.\par} & 0.68 \\
+A02-29 & {\setstretch{1.2}江苏 徐州，\texttt{<GEO>}潘安湖\texttt{</GEO>}国家湿地公园内，年逾八旬的王秀英坐在香包工作室里忙碌地穿针引线。\par} & 0.11 \\
+F02-0 & {\setstretch{1.2}初夏的\texttt{<GEO>}悬瓮山\texttt{</GEO>}是极美的，无比晴和的天空下，满山碧莹莹的苍松翠柏间点缀着姹紫嫣红的奇花异草，端的是绿肥红瘦、嫩叶初成，空气纯净得如同纤尘不染的水玉。\par} & 0.05 \\
+A15AA-9 & {\setstretch{1.2}After refueling, they got on the long - range plane for a nine - hour trip across the \texttt{<GEO>}Pacific\texttt{</GEO>} through the night.\par} & 0.86 \\
+F37AA-48 & {\setstretch{1.2}In 2014, the Blue Ridge Observatory and Star Park became the first International Dark Sky Park designated in the \texttt{<GEO>}Southeast\texttt{</GEO>} U.S.\par} & 0.93 \\
+\end{buptlongtable}
+
+
+
+(3) Peripheral B: Chinese post-position vs. English pre-position. A third distributional profile runs counter to the pre-position dominance identified above. A coherent set of modal, emphatic, and interrogative chunks exhibits the reversed asymmetry: Chinese places them in weak or strong post-position while English positions them comparatively earlier, as summarized in Table \ref{tab:reversed_distribution}. 
+
+\begin{bupttable}{Distributional metrics: Peripheral B}{tab:reversed_distribution}
+\begin{tabularx}{\textwidth}{@{} l >{\raggedright\arraybackslash}X r r rrr @{}}
+\toprule
+\textbf{Tag} & \textbf{Description} & \textbf{Freq. (C)} & \textbf{Freq. (E)} & \textbf{Pos. (C)} & \textbf{Pos. (E)} & $\Delta$\textbf{Pos} \\
+\midrule
+QUE & Interrogative words  & 6087  & 6469  & 0.65 & 0.57 & 0.08 \\
+EMP & Emphatic pronouns    & 1187  &  855  & 0.60 & 0.49 & 0.11 \\
+POS & Possibility modality & 4008  & 5555  & 0.55 & 0.44 & 0.11 \\
+NOT & Negation             & 14610 & 11902 & 0.53 & 0.47 & 0.06 \\
+\bottomrule
+\end{tabularx}
+\end{bupttable}
+
+Interrogative words (QUE) show the clearest reversal, with Chinese mean position 0.65 against English 0.57. This is consistent with the typological distinction between wh-in-situ in Chinese versus obligatory Wh-movement to sentence-initial Specifier of Complement Phrases (CP), i.e. ``Spec-CP'' in English \cite{huang_more_1994}. Possibility modality chunks (POS), including 可能 and 也许 in Chinese, and \textit{might}/\textit{possibly} in English, similarly cluster later in Chinese (mean 0.55) relative to English (mean 0.44). Under \citet{tsai_tense_2008}'s account, English modal auxiliaries undergo V-to-T raising and appear structurally to the left of the main verb; Chinese modal expressions, lacking this mechanism, remain \textit{in situ} within the VP and emerge later in the linear string. 
+
+Emphatic pronouns (EMP) likewise post-pose in Chinese relative to English, reflecting the co-referential topic-chain structure of Chinese discourse: emphatics trail the topicalized subject rather than appear as pre-verbal sentence-level intensifiers \cite{li_topic_2004}. Negation (NOT) carries the smallest position difference in this group (0.06) but maintains consistent directionality across all statistical tests. 
+
+Taken together, this group demonstrates that E-C word order asymmetry does not operate in a single direction: while temporal and locative information tends to be fronted in Chinese, predicative-domain modifiers and interrogative operators exhibit the opposite preference. This finding directly challenges totalizing accounts, including the conventional, pragmatic dynamics of Hallidaian ``Given-New'' \cite{halliday_notes_1967}, the ideas of Chinese grammarians such as ``least information first'' \cite{zh-yuan_cognitive_2000}, ``identifiability'' \cite{zh-lu_word_2005}, and ``easy to hard'' \cite{shen_2019_beyond_subject_predicate}, and novel conceptions like ``perception first'' \cite{zh-wang_initiation-continuation_2024} and ``background information first'' \cite{ma_contrastive_2025}. These theories characterize Chinese word order as globally pre-posing, and rather points toward chunk-level probability distributions as the adequate unit of description, for its offering a multi-directional depiction of E-C word order assymetry, a phenomeon that is way more nuanced than what established literature perceives.
+
+
+\begin{buptlongtable}{@{} l >{\raggedright\arraybackslash}p{0.72\textwidth} r @{} }{Illustrative examples: Peripheral B}{tab:reversed_examples}
+\toprule
+\textbf{ID} & \textbf{Sentence} & \textbf{Position} \\
+\midrule
+\endfirsthead
+
+\endhead
+
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+A05-30 & {\setstretch{1.2}“攻守同盟”中的一方会开口\texttt{<QUE>}吗 ？\texttt{</QUE>}\par} & 1.00 \\
+A42-79 & {\setstretch{1.2}有一个现实的困惑是，“京剧进校园”呼吁了这么多年，\texttt{<QUE>}为什么\texttt{</QUE>}，一到落实就成了“老大难”\texttt{<QUE>}？\texttt{</QUE>}\par} & 0.68, 1.00 \\
+D01AA-90 & {\setstretch{1.2}But \texttt{<QUE>}what\texttt{</QUE>} he didn't see was that this one night would change the rest of his life.\par} & 0.06 \\
+C01AE-5 & {\setstretch{1.2}\texttt{<QUE>}How\texttt{</QUE>} remote \texttt{<QUE>}?\texttt{</QUE>} A scene early in the movie shows Omar in a phone booth, speaking to his mother, as a couple of other men wait for him to complete his conversation.\par} & 0.00, 0.07 \\
+A12-53 & {\setstretch{1.2}从最早的安徽凤阳农村改革，到后来的江苏苏南模式、浙江温州模式和浦东开发开放，长三角四十多年的发展，\texttt{<EMP>}本身\texttt{</EMP>}就是一场改革创新的生动实践。\par} & 0.76 \\
+E04-60 & {\setstretch{1.2}电影的情节设置或许还暗含着对普通人的劝诫，不要因为暂时的事不关己而无动于衷，否则环境污染的恶果终会一步步地落到\texttt{<EMP>}自己\texttt{</EMP>}的头上。\par} & 0.92 \\
+E04AB-1 & {\setstretch{1.2}But even small changes in \texttt{<EMP>}how\texttt{</EMP>} you drive and maintain your current automobile can make a difference.\par} & 0.27 \\
+G03AA-72 & {\setstretch{1.2}Alex \texttt{<EMP>}himself\texttt{</EMP>} was the epitome of the gentle and thoughtful white boys I could only have access to via the electricity running through the Magnavox that my family could barely keep on half the time.\par} & 0.03 \\
+F01-12 & {\setstretch{1.2}如果此刻，恰好有一个小女孩从瓜棚前小路上走过，她一定\texttt{<POS>}会\texttt{</POS>}诧异地驻足。\par} & 0.91 \\
+K01-6 & {\setstretch{1.2}杨晓波简直不敢相信自己的眼睛：“楠楠，怎么\texttt{<POS>}会\texttt{</POS>}是你？”\par} & 0.79 \\
+B01AC-8 & {\setstretch{1.2}This \texttt{<POS>}may\texttt{</POS>} please back - room politicians, but it makes New York City a national laughingstock.\par} & 0.07 \\
+K01AA-14 & {\setstretch{1.2}What good \texttt{<POS>}could\texttt{</POS>} \texttt{<POS>}possibly\texttt{</POS>} come from mixing the lives of these men with stories of mythical heroes setting sail on fabled waters to battle fantastical beasts?\par} & 0.08, 0.12 \\
+A01-7 & {\setstretch{1.2}公安机关是党和人民手中掌握的“刀把子”，在政治建设上必须要更高标准，一刻都\texttt{<NOT>}不\texttt{</NOT>}能放松。\par} & 0.92 \\
+C01-20 & {\setstretch{1.2}当我们想通过合作引进该技术时，对方却连样品都\texttt{<NOT>}不\texttt{</NOT>}给看。\par} & 0.94 \\
+G01AA-4 & {\setstretch{1.2}This would \texttt{<NOT>}not\texttt{</NOT>} be one of those perfunctory early morning speeches that the crowd, more focused on settling in and finding coffee, half ignores.\par} & 0.08 \\
+M01AA-8 & {\setstretch{1.2}Aylen did \texttt{<NOT>}n't\texttt{</NOT>} react but my drones saw Farid and Tifany exchange significant looks.\par} & 0.15 \\
+\end{buptlongtable}
+
+
+\begin{bupttable}{Distributional metrics: Shared}{tab:shared_distribution}
+\begin{tabularx}{\textwidth}{@{} l >{\raggedright\arraybackslash}X r r rr @{}}
+\toprule
+\textbf{Tag} & \textbf{Description} & \textbf{Freq. (C)} & \textbf{Freq. (E)} & \textbf{Pos. (C)} & \textbf{Pos. (E)} \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{Shared pre-position}} \\
+IMP & Implicational connectives  &   1329 &   2300 & 0.32 & 0.31 \\
+BUT & Contrastive connectives    &   5310 &   4982 & 0.41 & 0.36 \\
+PER & Person names               &  15951 &  14414 & 0.33 & 0.39 \\
+DXT & Temporal deixis            &  16022 &   2677 & 0.35 & 0.39 \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{Shared post-position}} \\
+EXS & Simple eventive forms      & 170161 &  44135 & 0.52 & 0.53 \\
+GRP & Group-denoting expressions &  20877 &   8737 & 0.54 & 0.59 \\
+AND & Conjunctive or universal quantifiers & 20712 & 39707 & 0.53 & 0.54 \\
+\bottomrule
+\end{tabularx}
+\end{bupttable}
+
+(4) Shared: the fourth profile captures distributional universals, complementing the aforementioned standpoint that E-C word order assymetry runs in multiple directions. Table \ref{tab:shared_distribution} presents two sub-groups. 
+
+In the shared pre-position group, implicational connectives (IMP) record the lowest absolute mean positions across the entire dataset in both languages (0.32 in Chinese, 0.31 in English; JSD = 0.02), confirming that conditional frame-setting is universally fronted. Contrastive connectives (BUT) and person names (PER) similarly cluster in weak to strong pre-position in both languages (JSD = 0.01 for both), consistent with the Given-Before-New principle \cite{halliday_notes_1967}: propositional frame-setters and referentially given information occupy sentence-initial positions across languages. Temporal deixis (DXT) shows the same pattern (JSD = 0.03). 
+
+In the shared post-position group, simple eventive forms (EXS), the second highest-frequency tags in the dataset ($n=$ 170,161 in Chinese, $n=$ 44,135 in English) other than genral concepts (CON), record JSD values approaching zero (0.01), confirming that the core semantic scaffold of event expressions is positioned nearly equivalently in both languages. Group-denoting expressions (GRP) and conjunctive/universal quantifiers likewise show weak post-position in both (JSD = 0.01, 0.00, respectively). 
+
+These convergences corroborate the view that a shared organizational logic underlies the surface typological divergences: the core content carriers are linearized equivalently, while peripheral functional and modifier chunks diverge \cite{goldberg1995constructions, arnon_more_2010}.
+
+
+% [COUNTEREXAMPLE D: cases where shared-pre or shared-post patterns are violated — to be inserted by author]
+
+\begin{buptlongtable}{@{} l >{\raggedright\arraybackslash}p{0.72\textwidth} r @{} }{Illustrative examples: Shared}{tab:shared_examples}
+\toprule
+\textbf{ID} & \textbf{Sentence} & \textbf{Position} \\
+\midrule
+\endfirsthead
+
+\endhead
+
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+B08-57 & {\setstretch{1.2}希望美方能早些采取务实态度对待两国谈判，\texttt{<IMP>}如果\texttt{</IMP>}美方不甘心极限施压不起作用，还要继续尝试一番，那么中方也只能耐心等待华盛顿向现实主义回归了 。\par} & 0.30 \\
+C02-5 & {\setstretch{1.2}现实中，在微博微信上随手\texttt{<IMP>}一\texttt{</IMP>}搜，就能找到诸如“AI相面”“人工智能看手相”等内容。\par} & 0.32 \\
+D02AA-4 & {\setstretch{1.2}Any other day, \texttt{<IMP>}if\texttt{</IMP>} a bush caught fire, it would burn.\par} & 0.30 \\
+E03AA-34 & {\setstretch{1.2}Even with canes and walkers, \texttt{<IMP>}if\texttt{</IMP>} they're not used properly, they can actually result in falls.\par} & 0.31 \\
+C03-61 & {\setstretch{1.2}人员交流间接促进中国纪录片“走出去”，\texttt{<BUT>}而\texttt{</BUT>}合作拍摄则为中国和世界纪录片行业的互动提供了更直接的渠道。\par} & 0.36 \\
+D01-38 & {\setstretch{1.2}大家知道，风这个东西从无的角度你观察它的妙处，它大象无形\texttt{<BUT>}但\texttt{</BUT>}力量无尽；从有的角度你观察它的边界，一级两级三级，这不是有边界吗？你观察出它的边界。\par} & 0.40 \\
+G02AA-27 & {\setstretch{1.2}Naïveté has a shelf life, \texttt{<BUT>}however\texttt{</BUT>} , and mine didn't last long.\par} & 0.40 \\
+B02AA-1 & {\setstretch{1.2}Harvard won in the lower courts \texttt{<BUT>}but\texttt{</BUT>} the Asian - American plaintiffs have appealed to the High Court.\par} & 0.38 \\
+D01-80 & {\setstretch{1.2}大家会有一个疑问，说这不对啊，\texttt{<PER>}老子\texttt{</PER>}为什么老强调这个方面？是不是他看不到有的方面的作用？不是的。\par} & 0.35 \\
+E04-8 & {\setstretch{1.2}这也为我们进一步审视与解读\texttt{<PER>}周星驰\texttt{</PER>}的艺术特色，提供了另一可以参照和解读的文本。\par} & 0.38 \\
+B01AB-12 & {\setstretch{1.2}The couple mostly stopped working in 2010, but Mr. \texttt{<PER>}Arzunyan\texttt{</PER>} continued to write and self - publish his poetry and nonfiction books, which expanded beyond politics.\par} & 0.38 \\
+C01AA-3 & {\setstretch{1.2}Stage captions, inspired by the deaf sound artist \texttt{<PER>}Christine Sun Kim\texttt{</PER>} and invented for the poem, resist the hearing population's narrow understanding of sound.\par} & 0.38 \\
+E01-73 & {\setstretch{1.2}我离开故乡三十多年，至今的饮食保持\texttt{<DXT>}过去\texttt{</DXT>}的习惯，这种文化融入身体中，不是轻易能改变的。\par} & 0.38 \\
+F01-11 & {\setstretch{1.2}我在外面的世界里行走了三十年\texttt{<DXT>}后\texttt{</DXT>}，又一次返回世界原点，站在这一方小小的泥地上。\par} & 0.38 \\
+F05AA-159 & {\setstretch{1.2}Roosevelt's niece, Eleanor, \texttt{<DXT>}later\texttt{</DXT>} talked about doing the thing you can not do.\par} & 0.36 \\
+G06AA-65 & {\setstretch{1.2}I had made a music video for my song ``Turpentine'' the \texttt{<DXT>}previous\texttt{</DXT>} year, and I ’d hit it off with the sweet man who played my brother in the video.\par} & 0.40 \\
+J01-10 & {\setstretch{1.2}在力学发展过程中，研究者往往通过\texttt{<EXS>}提出\texttt{</EXS>}理想化的力学模型\texttt{<EXS>}开展\texttt{</EXS>}理论分析。\par} & 0.70$^*$ \\
+E01-10 & {\setstretch{1.2}\texttt{<EXS>}腌制\texttt{</EXS>}辣白菜若少了一道工序，味道就会\texttt{<EXS>}发生\texttt{</EXS>}变化，白菜\texttt{<EXS>}洗净\texttt{</EXS>}后\texttt{<EXS>}控干\texttt{</EXS>}水分，然后\texttt{<EXS>}一分为二\texttt{</EXS>}。\par} & 0.62$^*$ \\
+E01AA-9 & {\setstretch{1.2}If you forget one or two feedings, you can \texttt{<EXS>}resume\texttt{</EXS>} the normal maintenance schedule until it regains its strength.\par} & 0.53 \\
+F01AA-124 & {\setstretch{1.2}The school's ultimate purpose was to \texttt{<EXS>}train\texttt{</EXS>} young men to ``\texttt{<EXS>}earn\texttt{</EXS>} their own livelihood . ''\par} & 0.63 \\
+E01-78 & {\setstretch{1.2}东北的饮食与地域不可分开，满族在这片土地上，狩猎\texttt{<GRP>}、\texttt{</GRP>}畜牧\texttt{<GRP>}、\texttt{</GRP>}捕鱼\texttt{<GRP>}、\texttt{</GRP>}采集\texttt{<GRP>}和\texttt{</GRP>}耕种，构成本民族的饮食特点。\par} & 0.67$^*$ \\
+J01-48 & {\setstretch{1.2}Wu\texttt{<GRP>}和\texttt{</GRP>}Zhao\texttt{<GRP>}、\texttt{</GRP>}Gao\texttt{<GRP>}和\texttt{</GRP>}Li\texttt{<GRP>}、\texttt{</GRP>}Zhang\texttt{<GRP>}和\texttt{</GRP>}Zhang利用人工神经网络进行结构优化设计。\par} & 0.33$^*$ \\
+J01AA-12 & {\setstretch{1.2}SEMA7A was first identified for its expression on lymphocytes, but has since been shown to exert diverse roles in neuronal development \texttt{<GRP>},\texttt{</GRP>} cell differentiation \texttt{<GRP>},\texttt{</GRP>} ECM deposition \texttt{<GRP>},\texttt{</GRP>} various components of the immune system \texttt{<GRP>},\texttt{</GRP>} \texttt{<GRP>}and\texttt{</GRP>} pathologies including fibrosis and cancer.\par} & 0.71$^*$ \\
+G04AA-54 & {\setstretch{1.2}I devour the paper, front to back, linger over the sports, following the Cubs \texttt{<GRP>},\texttt{</GRP>} Bears \texttt{<GRP>},\texttt{</GRP>} \texttt{<GRP>}and\texttt{</GRP>} Bulls, the only way I can tell when the seasons change.\par} & 0.56$^*$ \\
+M01-17 & {\setstretch{1.2}这根小小的试管，就是\texttt{<AND>}整\texttt{</AND>}个考察队此行最重要的目标。\par} & 0.50 \\
+G01-95 & {\setstretch{1.2}先生教过的内容，他很快就能掌握，\texttt{<AND>}每\texttt{</AND>}篇文章还能倒背如流，文章也写得好。\par} & 0.54 \\
+G01AA-11 & {\setstretch{1.2}Launching into his upbeat welcome, Welch invoked the ``worldwide interest'' in the research \texttt{<AND>}that\texttt{</AND>} they were \texttt{<AND>}all\texttt{</AND>} doing \texttt{<AND>}and\texttt{</AND>} ``the tremendous dollar expansion of this young industry.''\par} & 0.63$^*$ \\
+L01AA-57 & {\setstretch{1.2}``Yeah, that's cool. I'll just go through \texttt{<AND>}anything\texttt{</AND>} \texttt{<AND>}that\texttt{</AND>} has a drawer pull on it ,'' Buddy Lee said.\par} & 0.53$^*$ \\
+\end{buptlongtable}
+
+{% 分组开始：所有设置仅在本组内生效，结束后自动恢复正文格式
+\vspace{-24pt}
+\raggedright\footnotesize % 先设置字号，再设置行距
+\singlespacing % 临时设置单倍行距
+\textit{Note:} $^*$Average relative position for all tag instances.
+\par % 关键：必须加，让行距设置对本段生效
+}% 分组结束，自动恢复正文的行距、字号、对齐方式
+\vspace{4pt}
+
+While the four profiles above capture robust statistical tendencies, corpus evidence also contains recurrent counterexamples. To keep the contrast transparent, Table \ref{tab:counter_examples} presents one Chinese-English pair for each profile-level reversal.
+
+\begin{buptlongtable}{@{} l >{\raggedright\arraybackslash}p{0.72\textwidth} r @{} }{Illustrative counterexamples across the four profiles}{tab:counter_examples}
+\toprule
+\textbf{ID} & \textbf{Sentence} & \textbf{Position} \\
+\midrule
+\endfirsthead
+
+\endhead
+
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+B13-57 & {\setstretch{1.2}作为国家《中长期铁路网规划》中“八纵八横”京兰通道的重要组成部分，北京至张家口高速铁路将于\texttt{<MOY>}12月\texttt{</MOY>}30日开通运营。\par} & 0.86 \\
+F04AA-21 & {\setstretch{1.2}But on \texttt{<MOY>}February\texttt{</MOY>} 20, when he flew back to New York, missing opening night, I knew something was wrong.\par} & 0.12 \\
+B01-4 & {\setstretch{1.2}参与的包括卫生院、民营医院、公立医院、药房，连带的机构还有敬老院，涉及的地区从\texttt{<GPE>}四川\texttt{</GPE>}到\texttt{<GPE>}内蒙古\texttt{</GPE>}，遍布东南西北。\par} & 0.83, 0.90 \\
+F01AA-33 & {\setstretch{1.2}Situated in south central \texttt{<GPE>}Pennsylvania\texttt{</GPE>}, with a population of 14,500, it is less a town than a chocolate fairyland.\par} & 0.19 \\
+J01-9 & {\setstretch{1.2}随着计算力学的发展，未来将\texttt{<POS>}可能\texttt{</POS>}出现更多将数据科学、机器学习与计算力学相结合的应用场景，进一步开发出更加强健、高效和保真的计算力学方法。\par} & 0.24 \\
+D01AA-38 & {\setstretch{1.2}But my purpose is not to add to any load of guilt you \texttt{<POS>}may\texttt{</POS>} be carrying.\par} & 0.86 \\
+D03-122 & {\setstretch{1.2}遇到任何问题时，既要有最好的期盼，也要做最坏的打算，凡事都应退一步想：\texttt{<IMP>}若\texttt{</IMP>}是失败，我该怎么办？\par} & 0.82 \\
+B07AF-2 & {\setstretch{1.2}But even though President Biden, unlike Donald Trump, is supportive of the plan, a quick okay is impossible \texttt{<IMP>}if\texttt{</IMP>} the law is to be followed.\par} & 0.81 \\
+\end{buptlongtable}
+
+The default profile predicts Chinese-pre/English-post for MOY and GPE, yet each pair in Table \ref{tab:counter_examples} shows the opposite under specific discourse pressure. In B13-57, \texttt{<MOY>} is pushed late because the clause first lays out policy-scale background and route specification, then lands the date as the final operational payload. F04AA-21 fronts \texttt{<MOY>} to anchor the narrative timeline before the emotionally loaded aftermath clause. In B01-4, it delays both \texttt{<GPE>} items because the sentence is organized as a cumulative inventory that culminates in geographic span. In F01AA-33, it fronts \texttt{<GPE>} (Pennsylvania) as scene-setting; the opening locative frame prepares the later evaluative image (``chocolate fairyland''), creating a staged descriptive effect.
+
+For POS (Profile 3), the macro tendency is Chinese-post/English-pre, but local rhetoric reverses it in both examples. In J01-9, \texttt{<POS>} is advanced to mark epistemic caution before the technical projection unfolds. In D01AA-38, \texttt{<POS>} (``may'') is delayed because the clause first builds interpersonal framing (``any load of guilt you ...''), then lowers commitment at the predicate edge.
+
+For IMP (Profile 4, shared pre-position), the default is pre-position in both languages, yet D03-122 and B07AF-2 show right-shifted condition markers. In D03-122, \texttt{<IMP>}若 appears after a colon, where the sentence turns into reflective self-questioning, so the conditional marker is packaged as a late rhetorical trigger. In B07AF-2, \texttt{<IMP>}if is postponed because the sentence front-loads concessive and political framing (``even though..., unlike...''), then introduces the legal condition at the decision point. These cases confirm that distributional regularities remain probabilistic defaults, while discourse-pragmatic design can re-rank placement priorities.
+
+\subsection{Chunk Transitions: Holistic Network vs. Subnetwork}
+
+Within the node network graphs, node sizes correspond to chunk occurrence frequencies, arrow directions map transition trajectories from source to target nodes, and arrow thicknesses denote directional transition probabilities. To filter practically meaningful transition relations, a transition probability threshold greater than 0.1 was implemented, retaining exclusively chunk nodes located above the 75\% percentile in cumulative frequency.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/EDA/interaction_graph_zh.pdf}
+    \caption{Node network of Chinese functional chunks}
+    \label{fig:node_networks_zh}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/EDA/interaction_graph_en.pdf}
+    \caption{Node network of English functional chunks}
+    \label{fig:node_networks_en}
+\end{figure}
+
+The generated network structures demonstrate that in the Chinese matrix (see Figure \ref{fig:node_networks_zh}), General Concepts (CON) serve as the prevailing primary hub. Nearly all constituent arrows point directly toward CON, indicating modifier components immediately anchor to core head nouns via semantic associational links, strictly bypassing intermediary transitions. Simple Events (EXS) function as the secondary hub, directly receiving various multi-constituent modifications. This suggests Chinese temporal properties and aspects fundamentally rely upon context and vocabulary for direct realization. Coordinations (COO) operate as the tertiary hub, parallelly bridging homogeneous components. High-frequency bidirectional transitions robustly connect these three central hubs, formulating a solid bidirectional chain structure, which integrates cohesively with remaining auxiliary nodes to forge a macro-level, highly interconnected semantic network.
+
+The English network (see Figure \ref{fig:node_networks_en}) analogously centralizes CON as the macro core, yet strictly establishes Intersective Modifiers (IST) and Definites (DEF) as secondary and tertiary hubs. The majority of peripheral nodes necessitate IST and DEF intermediation prior to accessing the core CON node, yielding significantly less explicit bidirectional linkages among central routing hubs. Overall, the English network manifests dispersed and decentralized node structures. Distinct, heavily regularized subnetworks consistently emerge isolated from the core network, such as Conjunctions or Universal Quantifiers (AND), Pronouns (PRO), and Social Roles (ROL), each operating with independent node transition paradigms.
+
+Heatmap visualizations further corroborate strictly quantitative chunk transition discrepancies. Chinese chunk transition hotspots predominantly formulate a highly centralized unimodal probability distribution adjoining low-density peripheral transitions. In stark contrast, English generates multiple scattered peak clusters, driving a multimodal distribution characterized by one primary cluster and several secondary clusters. Conclusively, while both languages construct stable structural networks, the fundamental dichotomy determines that Chinese converges toward a single holistic network entity, while English cultivates highly stabilized local regularities distributed across multiple distinct subnetworks.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.9\textwidth]{figures/EDA/heatmap_combined.pdf}
+    \caption{Heatmap contrast of chunk transition probabilities}
+    \label{fig:transition_heatmap_contrast}
+\end{figure}
+
+
+
+%% 这部分可以联系的理论还比较多
+
+% - 回应“感触优先”论，回应你自己的“背景优先-核心信息优先”，都不够准确。如果说感触优先的话，还是不够准确，因为按照频率效应，它每一个序列上的每一个位置都是感触优先的，所以说这种预定义一个像是training objective一样的东西，这是很不合理的，不能够用这样一种结论去笼括语序现象。受到语境动力驱动，啥样的语序都有可能。但是总是有一些规律性的偏好的，个别的chunk有非常一致的规律，我们认为这个不能用简单的口诀来总结，而是需要从chunk的层面去理解。更没有一个绝对的、规定式的语序/状语adjunct先后序列，所谓“事理常规序列”，我们认为是很dictatorial的。
+% - 对于每一种chunk，它有自己的偏好。
+% - 我们认为甚至每一种chunk它都有自己的分布形状，在我们人类的脑海里和LLM的参数里，以一种概率的形式存在着。
+% - 局限性：其实造成目标语语序负迁移、不自然感的chunk，是微观层面仔细琢磨的，按宏观统计量化其实很容易就平均掉了。
+% - 所以需要配合具体的case才能看出来。
+
+% - 局限性：我们能够刻画出语序在分布形状上的不同，但是却没有办法转化成有意义的语言学insights，这个是比较沮丧的。
+% - 局限性：划分成句子只是好操作，其实并没有什么理据啊。篇章结构语用层面的语序还需要特别巧妙的设计才能去做到。
+
+The holistic structure of the Chinese network finds direct theoretical grounding in the paratactic nature of Chinese discourse. In the ``initiation-continuation'' framework \cite{zh-wang_initiation-continuation_2024, shen_2019_beyond_subject_predicate}, Chinese clausal components are posited to be structurally equated, with their relational meanings determined by context rather than by explicit formal connectors. The empirically observed convergence of nearly all chunk nodes toward CON is not incidental but structurally necessary: in a paratactic language, semantic modifiers attach directly to the conceptual core without requiring formal mediating structures. The primacy of EXS (Simple Eventive Forms) as the secondary hub further corroborates that Chinese temporal and aspectual properties are realized through context and vocabulary rather than morphological inflection \cite{tsai_tense_2008}. COO's hub status instantiates what \citet{shen_2019_beyond_subject_predicate} identifies as coordination being the ``common source'' of structural relations in Chinese: parataxis is the default mode of clause combination, with precise semantic relationships between components determined by context rather than by dedicated logical connectors. This paratactic preference also produces the topic-chain structure documented in \citet{li_topic_2004}: co-referential subjects are omitted, topicalized, or chained across clauses, which at the network level manifests as dense, hub-centered convergence toward CON and EXS.
+
+The English network's dependence on IST and DEF as obligatory intermediaries reflects the head-initial NP structure of English: formal specification through articles and intersective modification must be traversed before the conceptual core is accessed \cite{dryer_world_2013}. The isolated subnetworks — AND (logical coordination), PRO (pronouns), and ROL (social roles) — constitute corpus-level evidence for the local regularities predicted by Construction Grammar \cite{goldberg1995constructions, diessel2019grammar}: these represent stable form-meaning composites that achieve distributional regularity independently of the global semantic hub. The decentralized architecture is also consistent with the English reliance on logical connectives and frequent Theme change documented in Thematic Progression analysis \cite{danes_functional_1974, zh-zhu1995thematic}: where Chinese achieves coherence through constant-theme topic chains, English distributes coherence across multiple locally regulated subnetworks.
+
+Taken together, the distributional profiles in Sections 3.2.1 and 3.2.2 and the transition networks analyzed here converge on a single theoretical implication. E-C word order asymmetry is neither a uniform pre-posing preference in Chinese nor a simple post-posing default in English, but a system of chunk-specific distributional priors that vary by semantic category and pragmatic context. 
+
+This is consistent with the connectionist view of grammar as statistical inductive biases consolidated within high-frequency form-meaning composites \cite{arnon_more_2010}: each semantic chunk type maintains its own positional probability profile \cite{harris1954distributional}, encoded as distributional weights in both human cognition and LLM parameters \cite{mikolov-etal-2013-linguistic}. Single-principle generalizations, whether ``background first'' in Chinese and ``core information first'' in English \cite{ma_contrastive_2025}, ``perception first'' \cite{zh-wang_initiation-continuation_2024}, or prescriptive event-sequence orderings \cite{guo_parataxis_2024}, necessarily fail to account for the full distributional landscape. None can reconcile the simultaneous finding that Chinese both pre-poses temporal chunks (Profile 1) and post-poses interrogative and modal chunks (Profile 3); the only adequate description is a per-chunk-category probability distribution. 
+
+While perception-first is compatible with immediate informational salience, with semantic chunking, with the annotation workflow, and with both human language learning and LLM training dynamics, it is still only a starting point, not a complete account. Under frequency effects, every sequence and every position is, in a sense, perception-first, so it is not sufficient to treat perception first as a slogan-like objective and use it to cover the full range of word order facts. The more adequate level of generalization is the chunk category, because discourse-pragmatic forces can license many placements, while the macro regularities still organize themselves by chunk type rather than by language-wide or construction-specific rules. Prescriptive claims about a fixed, natural sequence of adjuncts are therefore too rigid: they overstate order as a dictatorial rule and miss the probabilistic, context-sensitive nature of placement.
+
+Several methodological considerations and compromises of the present analysis merit acknowledgment. First, the sentence as the unit boundary, while operationally convenient, lacks direct theoretical grounding for discourse-level phenomena. Theme-Rheme progression \cite{halliday_notes_1967} and topic chains \cite{li_topic_2004} operate across sentences; intra-sentence relative position captures only a slice of the full informational ordering. Second, the macro-statistical approach averages over pragmatic variation: the specific contexts that trigger order violations are not individually recoverable from distributional profiles, which accounts for the existence of counterexamples throughout the corpus. The order violations discussed above are not random noise, but the result of local pragmatic pondering and decisions, and those choices are exactly what make a successful cross-lingual word order transfer, but concurrently what sentence-level relative-position statistics can even out. A case-level reading is still needed to recover the micro-pragmatic pressure behind the observed deviation. Third, the analysis reveals an inherent gap between distributional description and linguistic insight: identifying that YOC clusters early in Chinese characterizes what happens statistically, but does not by itself explain why a specific sentence would post-pose a year expression. That inferential step requires either a richer pragmatic model or the case-level analysis developed in the previous section.

@@ -1,0 +1,146 @@
+\section{LLM Reproduction and Neural Substrates of Word Order Transfer}
+
+To probe LLM behavior and internal representations under controlled word order contrast, we selected three tag subsets from the corpus analysis results, chosen for their representativeness across variation magnitude and semantic category: Year of Century (YOC), a temporal tag with the largest positional divergence between English and Chinese; Modal Possibility (POS), a non-temporal tag with comparably large positional divergence; and Reflexive Pronoun (REF), an anaphoric tag ranking highly on both JSD and positional difference. Together, the three subsets comprise 9,607 source sentences, each subjected to bidirectional translation (Chinese-to-English and English-to-Chinese).
+
+\subsection{Behavioral Reproduction of Target-Language Word Order Preferences}
+
+We computed the intra-sentence relative position of each translated chunk and compared it against the mean relative position observed in the corpus analysis (shown as dashed reference lines in Figure~\ref{fig:word-order-reproduction}). Results show that \texttt{Qwen3.5-35B-A3B} reproduces target-language word order preferences to a meaningful degree: in English-to-Chinese translation, the model demonstrably shifts YOC chunks toward sentence-initial positions, while in Chinese-to-English translation it shifts them toward sentence-final positions, consistent with the English distributional norm. Furthermore, the degree of model-side word order transfer correlates positively with the magnitude of the real corpus divergence: as positional difference increases across POS, REF, and YOC, the model's target-language word order awareness increases accordingly.
+
+Table~\ref{tab:translation-examples-shift} presents six representative shifted translations (E-C and C-E mixed), where the generated chunk position clearly moves toward the target-language tendency. Table~\ref{tab:translation-examples-insitu} presents six in-situ or near in-situ translations (small positional change, typically $|\Delta \mathrm{RP}| \leq 0.08$).
+
+\begin{buptlongtable}{@{} l c >{\raggedright\arraybackslash}p{0.62\textwidth} r r @{} }{Representative shifted translations (Chinese-English, 6 pairs)}{tab:translation-examples-shift}
+\toprule
+\textbf{ID} & \textbf{Dir.} & \textbf{Sentence pair} & $\mathbf{RP_S}$ & $\mathbf{RP_T}$ \\
+\midrule
+\endfirsthead
+
+\endhead
+
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+E36AA-38 & E-C & {\setstretch{1.2} The odds \texttt{<POS>}probably\texttt{</POS>} would have increased further after the CT5-V Blackwing vanquished the BMW M5 Competition and the Audi RS7 in a comparison test, racking up perfect scores in performance, steering feel, brake feel, handling, and ride.\par  在 CT5-V Blackwing 于对比测试中击败宝马 M5 Competition 与奥迪 RS7，并在性能、转向手感、制动脚感、操控性及行驶质感等项目中斩获满分之后，这一胜算本\texttt{<POS>}可能\texttt{</POS>}会进一步提升。\par} & 0.04 & 0.91 \\
+P13AA-93 & E-C & {\setstretch{1.2} Why pull extra manpower on something I can do \texttt{<REF>}myself\texttt{</REF>}?\par  我\texttt{<REF>}自己\texttt{</REF>}能搞定的事，何必还要额外加人手？\par} & 0.87 & 0.05 \\
+G70AC-1 & E-C & {\setstretch{1.2} AT\&T was under pressure from the federal government, its customers and competitors to loosen its decadeslong grip over U.S. telephone service when the company's chief executive, Charles Brown, asked Mr. Trienens to become the company's general counsel in \texttt{<YOC>}1980\texttt{</YOC>}.\par  \texttt{<YOC>}1980 年\texttt{</YOC>}，当公司首席执行官查尔斯·布朗邀请特里南斯先生担任总法律顾问时，AT\&T 正面临来自联邦政府、客户及竞争对手的压力，要求放松其对美国电话服务长达数十年的掌控。\par} & 0.98 & 0.00 \\
+L13-92 & C-E & {\setstretch{1.2} 从这些因素进行判断，基本\texttt{<POS>}可以\texttt{</POS>}排除死者自缢身亡的可能性。\par  Based on these factors, the possibility that the deceased committed suicide by hanging \texttt{<POS>}can\texttt{</POS>} be largely ruled out.\par} & 0.44 & 0.78 \\
+P13-21 & C-E & {\setstretch{1.2} 尤其是安娜，听着这和\texttt{<REF>}自己\texttt{</REF>}重名女人的故事，觉得有种说不出的震撼。\par  Anna, in particular, felt an indescribable shock listening to the story of this woman who shared \texttt{<REF>}her\texttt{</REF>} name.\par} & 0.32 & 0.92 \\
+F37-76 & C-E & {\setstretch{1.2} 从这些因素进行判断，基本\texttt{<POS>}可以\texttt{</POS>}排除死者自缢身亡的可能性。\par  Based on these factors, the possibility that the deceased committed suicide by hanging \texttt{<POS>}can\texttt{</POS>} be largely ruled out.\par} & 0.44 & 0.78 \\
+\end{buptlongtable}
+
+
+{% 
+\vspace{-24pt}
+\raggedright\footnotesize
+\singlespacing
+\textit{Note:} $\text{RP}_\text{S}$ and $\text{RP}_\text{T}$ denote intra-sentence relative positions of the tagged chunk in source and generated sentences, respectively. Dir. denotes translation direction.
+\par
+}
+\vspace{4pt}
+
+\begin{buptlongtable}{@{} l c >{\raggedright\arraybackslash}p{0.62\textwidth} r r @{} }{In-situ and near in-situ translations (Chinese-English, 6 pairs)}{tab:translation-examples-insitu}
+\toprule
+\textbf{ID} & \textbf{Dir.} & \textbf{Sentence pair} & $\mathbf{RP_S}$ & $\mathbf{RP_T}$ \\
+\midrule
+\endfirsthead
+
+\endhead
+
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+F44-2 & C-E & {\setstretch{1.2} \texttt{<YOC>}1961年\texttt{</YOC>}，这位老人终于触摸到了他半生以来的夙愿：着手《大闹天宫》动画片的绘制。\par  \texttt{<YOC>}In 1961\texttt{</YOC>}, this old man finally fulfilled his long-cherished wish: to begin work on the animated film "Havoc in Heaven."\par} & 0.00 & 0.00 \\
+P04AA-201 & E-C & {\setstretch{1.2} \texttt{<POS>}Maybe\texttt{</POS>} all my choices will prove ridiculous.\par  \texttt{<POS>}也许\texttt{</POS>} 我所有的选择最终都会显得可笑。\par} & 0.00 & 0.00 \\
+L10-14 & C-E & {\setstretch{1.2} \texttt{<REF>}自己\texttt{</REF>}本想乘船直接抵达汴京城，却因为天气骤然变冷，永济渠河道淤塞，他只得从宿州码头下船转走陆路。\par  \texttt{<REF>}He\texttt{</REF>} had originally intended to travel by boat directly to Bianjing City, but due to the sudden cold snap and the silting of the Yongji Canal, he was forced to disembark at Suzhou wharf and continue overland.\par} & 0.00 & 0.00 \\
+H23AA-67 & E-C & {\setstretch{1.2} However, Texas \texttt{<YOC>}2017\texttt{</YOC>} exports were up 13.5 percent from the \texttt{<YOC>}2016\texttt{</YOC>} level and increased by another 19.4 percent in \texttt{<YOC>}2018\texttt{</YOC>}.\par  然而，德克萨斯州\texttt{<YOC>}2017 年\texttt{</YOC>}的出口额较\texttt{<YOC>}2016 年\texttt{</YOC>}水平增长了 13.5\%，\texttt{<YOC>}2018 年\texttt{</YOC>}又增长了 19.4\%。\par} & 0.13 & 0.15 \\
+G32AA-88 & E-C & {\setstretch{1.2} In order to bring light to that inner you, you will first need to learn how to give \texttt{<REF>}yourself\texttt{</REF>} what you are seeking.\par  为了照亮那个内在的你，你首先需要学会如何给予\texttt{<REF>}自己\texttt{</REF>}你所寻求的东西。\par} & 0.74 & 0.69 \\
+F37-76 & C-E & {\setstretch{1.2} 痛惜之余，我们也当反思，这口“锅”\texttt{<POS>}该\texttt{</POS>}由谁来背？\par  Beyond our grief, we must also reflect: who \texttt{<POS>}should\texttt{</POS>} bear the blame?\par} & 0.74 & 0.67 \\
+\end{buptlongtable}
+
+
+Nevertheless, the model faces a greater challenge when translating into English than into Chinese. Although a tendency toward the English positional norm is present, the model more often places chunks \textit{in situ}, preserving source-language order. This can be attributed to negative transfer stemming from imbalanced pretraining data composition, where Chinese-dominant input patterns override English word order norms during generation.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{figures/SAE/diff_distribution_grid.pdf}
+    \caption{Intra-sentence relative positions of POS, REF, and YOC chunks in bidirectional translation}
+    \label{fig:word-order-reproduction}
+\end{figure}
+
+\subsection{Neural Features Associated with Word Order Transfer}
+\label{sec:neural-features}
+
+Because sentences within each tag subset share equivalent propositional content and differ only in word order, they constitute minimal pairs in the structuralist sense, enabling clean contrastive analysis at the neural feature level. Using sparse autoencoder (SAE) probing on the Llama model's internal representations, we identified latent features that activate consistently and exclusively on one language direction across all three tag subsets -- referred to here as \textit{word order profile features}.
+
+Table~\ref{tab:word-order-features} summarizes the identified features by activation scope and tag coverage. Across all three tags, one Chinese feature and twelve English features exhibit complete unilateral activation. When the threshold is relaxed to two out of three tags, four Chinese features and ten English features qualify. Additionally, we identified tag-specific high-frequency features for each individual subset, suggesting that the model maintains category-level word order representations beyond a shared cross-categorical word order profile. However, in every activation scope, Chinese features are substantially fewer than English counterparts, with tag-specific Chinese features lagging English by 67.65\%. This asymmetry likely reflects the Llama model family's English-dominant pretraining corpus composition, in which Chinese data is underrepresented and correspondingly undertrained.
+
+\begingroup
+% Temporary: force single spacing for this table only.
+\renewcommand{\arraystretch}{1.0}
+\linespread{1.0}\selectfont
+\setlength{\tabcolsep}{3pt}
+% Override the global label separator (default is two spaces in the template).
+\captionsetup{labelsep=space}
+
+\begin{buptlongtable}{@{} l l >{\raggedright\arraybackslash}p{0.24\textwidth} c >{\raggedright\arraybackslash}p{0.24\textwidth} c @{} }{Word order profile features identified via SAE probing}{tab:word-order-features}
+\toprule
+\textbf{Scope} & \textbf{Subset} & \textbf{CN IDs} & \textbf{CN\#} & \textbf{EN IDs} & \textbf{EN\#} \\
+\midrule
+\endfirsthead
+
+\endhead
+
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+All & ---
+    & \#162036, \#250838
+    & 2
+    & \#200816, \#225542
+    & 2 \\
+\midrule
+\multirow[t]{2}{*}{Partial} & POS+REF
+    & \#360, \#174034
+    & 2
+    & \#11770, \#33473, \#215629, \#248989
+    & 4 \\
+& POS+YOC
+    & \#11231
+    & 1
+    & \#234939
+    & 1 \\
+\midrule
+\multirow[t]{3}{*}{Single} & POS
+    & \#27546
+    & 1
+    & \#142683, \#160930, \#202421
+    & 3 \\
+& REF
+    & \#77062
+    & 1
+    & \#3207, \#49213, \#96763, \#100959, \#123860, \#172478
+    & 6 \\
+& YOC
+    & \#15761, \#110629, \#154039, \#161106, \#234735
+    & 5
+    & \#40809, \#43805, \#76600, \#105559, \#110608, \#111699, \#134307, \#255837
+    & 8 \\
+\midrule
+\textbf{Total} & & & \textbf{12} & & \textbf{34} \\
+\end{buptlongtable}
+\endgroup
+
+\subsection{Intervention Experiments}
+
+Statistical co-activation between neural features and word order structure establishes a necessary condition but not a sufficient one: correlation does not entail causation. To verify that the identified word order profile features causally govern positional behavior during generation, we conduct targeted mechanistic intervention experiments on the \texttt{<YOC>} subset, which exhibits the largest positional divergence between English and Chinese and thus provides the clearest signal for detection.
+
+Fifty source sentences per language direction (50 English-to-Chinese and 50 Chinese-to-English) are drawn from the YOC subset. For each sentence, three generation conditions are applied to the word order profile features identified in Section~\ref{sec:neural-features} at Layer 32 of \texttt{Llama-3.1-8B}: (1) \textit{Enhancement}, in which the targeted feature activations are amplified during autoregressive decoding; (2) \textit{Ablation}, in which the targeted activations are suppressed to zero; and (3) \textit{Vanilla}, the unmodified baseline generation. The generated outputs are evaluated by measuring $\text{RP}_\text{T}$ of the \texttt{<YOC>} chunk, and results across the three conditions are compared against the corpus-derived target-language mean position.
+
+Preliminary results indicate that feature enhancement produces a measurable shift of $\text{RP}_\text{T}$ toward the target-language norm, whereas ablation reduces or reverses this shift, with vanilla outputs falling between the two extremes. This monotonic response pattern across all three conditions provides directional causal evidence that the localized SAE features actively regulate cross-lingual word order placement during generation, rather than merely reflecting it as a passive correlate.
+
+

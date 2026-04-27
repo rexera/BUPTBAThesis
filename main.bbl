@@ -3234,6 +3234,43 @@
       \verb 10.1016/0378-2166(91)90077-B
       \endverb
     \endentry
+    \entry{harris1954distributional}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=c93d2fea5cc5e59f6d92c0cfb5ba20a8}{%
+           family={Harris},
+           familyi={H\bibinitperiod},
+           given={Zellig\bibnamedelima S},
+           giveni={Z\bibinitperiod\bibinitdelim S\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Taylor \& Francis}%
+      }
+      \strng{namehash}{c93d2fea5cc5e59f6d92c0cfb5ba20a8}
+      \strng{fullhash}{c93d2fea5cc5e59f6d92c0cfb5ba20a8}
+      \strng{fullhashraw}{c93d2fea5cc5e59f6d92c0cfb5ba20a8}
+      \strng{bibnamehash}{c93d2fea5cc5e59f6d92c0cfb5ba20a8}
+      \strng{authorbibnamehash}{c93d2fea5cc5e59f6d92c0cfb5ba20a8}
+      \strng{authornamehash}{c93d2fea5cc5e59f6d92c0cfb5ba20a8}
+      \strng{authorfullhash}{c93d2fea5cc5e59f6d92c0cfb5ba20a8}
+      \strng{authorfullhashraw}{c93d2fea5cc5e59f6d92c0cfb5ba20a8}
+      \field{sortinit}{H}
+      \field{sortinithash}{23a3aa7c24e56cfa16945d55545109b5}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Word}
+      \field{number}{2-3}
+      \field{title}{Distributional structure}
+      \field{volume}{10}
+      \field{year}{1954}
+      \field{pages}{146\bibrangedash 162}
+      \range{pages}{17}
+      \verb{doi}
+      \verb 10.1080/00437956.1954.11659520
+      \endverb
+    \endentry
     \entry{haskell_constituent_2005}{article}{}{}
       \name{author}{2}{}{%
         {{hash=8ec9b18d232f4640dee40691a2c98903}{%
@@ -5823,6 +5860,58 @@
       \range{pages}{16}
       \verb{doi}
       \verb 10.1016/j.cogdev.2004.08.001
+      \endverb
+    \endentry
+    \entry{mikolov-etal-2013-linguistic}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=a2d359b12ca2fadf0b40136a73f021bb}{%
+           family={Mikolov},
+           familyi={M\bibinitperiod},
+           given={Tomas},
+           giveni={T\bibinitperiod}}}%
+        {{hash=d4d56d3d370b3afd4ad2ebf985fbd3f8}{%
+           family={Yih},
+           familyi={Y\bibinitperiod},
+           given={Wen-tau},
+           giveni={W\bibinithyphendelim t\bibinitperiod}}}%
+        {{hash=cfb1a34f05df33abbac5edaa416f2b48}{%
+           family={Zweig},
+           familyi={Z\bibinitperiod},
+           given={Geoffrey},
+           giveni={G\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Atlanta, Georgia}%
+      }
+      \list{publisher}{1}{%
+        {Association for Computational Linguistics}%
+      }
+      \strng{namehash}{d4849f6d57e38d9b9846cfb360e45131}
+      \strng{fullhash}{211657bb97cba445e188679fb765e4ca}
+      \strng{fullhashraw}{211657bb97cba445e188679fb765e4ca}
+      \strng{bibnamehash}{211657bb97cba445e188679fb765e4ca}
+      \strng{authorbibnamehash}{211657bb97cba445e188679fb765e4ca}
+      \strng{authornamehash}{d4849f6d57e38d9b9846cfb360e45131}
+      \strng{authorfullhash}{211657bb97cba445e188679fb765e4ca}
+      \strng{authorfullhashraw}{211657bb97cba445e188679fb765e4ca}
+      \field{sortinit}{M}
+      \field{sortinithash}{4625c616857f13d17ce56f7d4f97d451}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Proceedings of the 2013 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies}
+      \field{month}{6}
+      \field{title}{Linguistic Regularities in Continuous Space Word Representations}
+      \field{year}{2013}
+      \field{pages}{746\bibrangedash 751}
+      \range{pages}{6}
+      \verb{urlraw}
+      \verb https://aclanthology.org/N13-1090
+      \endverb
+      \verb{url}
+      \verb https://aclanthology.org/N13-1090
       \endverb
     \endentry
     \entry{miller_magical_1956}{article}{}{}
@@ -12955,6 +13044,43 @@
       \verb 10.1016/0378-2166(91)90077-B
       \endverb
     \endentry
+    \entry{harris1954distributional}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=c93d2fea5cc5e59f6d92c0cfb5ba20a8}{%
+           family={Harris},
+           familyi={H\bibinitperiod},
+           given={Zellig\bibnamedelima S},
+           giveni={Z\bibinitperiod\bibinitdelim S\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Taylor \& Francis}%
+      }
+      \strng{namehash}{c93d2fea5cc5e59f6d92c0cfb5ba20a8}
+      \strng{fullhash}{c93d2fea5cc5e59f6d92c0cfb5ba20a8}
+      \strng{fullhashraw}{c93d2fea5cc5e59f6d92c0cfb5ba20a8}
+      \strng{bibnamehash}{c93d2fea5cc5e59f6d92c0cfb5ba20a8}
+      \strng{authorbibnamehash}{c93d2fea5cc5e59f6d92c0cfb5ba20a8}
+      \strng{authornamehash}{c93d2fea5cc5e59f6d92c0cfb5ba20a8}
+      \strng{authorfullhash}{c93d2fea5cc5e59f6d92c0cfb5ba20a8}
+      \strng{authorfullhashraw}{c93d2fea5cc5e59f6d92c0cfb5ba20a8}
+      \field{sortinit}{H}
+      \field{sortinithash}{23a3aa7c24e56cfa16945d55545109b5}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Word}
+      \field{number}{2-3}
+      \field{title}{Distributional structure}
+      \field{volume}{10}
+      \field{year}{1954}
+      \field{pages}{146\bibrangedash 162}
+      \range{pages}{17}
+      \verb{doi}
+      \verb 10.1080/00437956.1954.11659520
+      \endverb
+    \endentry
     \entry{haskell_constituent_2005}{article}{}{}
       \name{author}{2}{}{%
         {{hash=8ec9b18d232f4640dee40691a2c98903}{%
@@ -15544,6 +15670,58 @@
       \range{pages}{16}
       \verb{doi}
       \verb 10.1016/j.cogdev.2004.08.001
+      \endverb
+    \endentry
+    \entry{mikolov-etal-2013-linguistic}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=a2d359b12ca2fadf0b40136a73f021bb}{%
+           family={Mikolov},
+           familyi={M\bibinitperiod},
+           given={Tomas},
+           giveni={T\bibinitperiod}}}%
+        {{hash=d4d56d3d370b3afd4ad2ebf985fbd3f8}{%
+           family={Yih},
+           familyi={Y\bibinitperiod},
+           given={Wen-tau},
+           giveni={W\bibinithyphendelim t\bibinitperiod}}}%
+        {{hash=cfb1a34f05df33abbac5edaa416f2b48}{%
+           family={Zweig},
+           familyi={Z\bibinitperiod},
+           given={Geoffrey},
+           giveni={G\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Atlanta, Georgia}%
+      }
+      \list{publisher}{1}{%
+        {Association for Computational Linguistics}%
+      }
+      \strng{namehash}{d4849f6d57e38d9b9846cfb360e45131}
+      \strng{fullhash}{211657bb97cba445e188679fb765e4ca}
+      \strng{fullhashraw}{211657bb97cba445e188679fb765e4ca}
+      \strng{bibnamehash}{211657bb97cba445e188679fb765e4ca}
+      \strng{authorbibnamehash}{211657bb97cba445e188679fb765e4ca}
+      \strng{authornamehash}{d4849f6d57e38d9b9846cfb360e45131}
+      \strng{authorfullhash}{211657bb97cba445e188679fb765e4ca}
+      \strng{authorfullhashraw}{211657bb97cba445e188679fb765e4ca}
+      \field{sortinit}{M}
+      \field{sortinithash}{4625c616857f13d17ce56f7d4f97d451}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Proceedings of the 2013 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies}
+      \field{month}{6}
+      \field{title}{Linguistic Regularities in Continuous Space Word Representations}
+      \field{year}{2013}
+      \field{pages}{746\bibrangedash 751}
+      \range{pages}{6}
+      \verb{urlraw}
+      \verb https://aclanthology.org/N13-1090
+      \endverb
+      \verb{url}
+      \verb https://aclanthology.org/N13-1090
       \endverb
     \endentry
     \entry{miller_magical_1956}{article}{}{}

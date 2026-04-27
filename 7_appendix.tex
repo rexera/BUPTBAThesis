@@ -80,6 +80,9 @@ This makes the full propagation path explicit. Intervention first edits sparse c
 \titlespacing*{\section}{0pt}{0pt}{-1.4\baselineskip}%
 \section{}
 \begingroup
+% Temporary: force single spacing for appendix tables only.
+\renewcommand{\arraystretch}{1.0}
+\linespread{1.0}\selectfont
 % Appendix tables should not use the main "Table <chapter>-<n>" numbering.
 % Desired caption heading: "Appendix <section> Complete UST Tag Set".
 \renewcommand{\tablename}{Appendix}
@@ -151,97 +154,13 @@ ADD & COM (Comparison adjuncts) & ADD & MOD (Modification markers) \\
 
 \endgroup
 
-\section{}
-\begingroup
-\renewcommand{\tablename}{Appendix}
-\renewcommand{\thetable}{\arabic{section}}
-% Override the global label separator (default is two spaces in the template).
-\captionsetup{labelsep=space}
-
-\begin{buptlongtable}{
-  c c c c c c c
-}{Statistical Analysis of Tag Distributions}{tab:tag_stats}
-\toprule
-\textbf{Tag} & \textbf{LLR} ($p$) & \textbf{KS} ($p$) & \textbf{MWU} ($p$) & \textbf{JSD} & \textbf{Wasserstein} & \textbf{Position} \\
-\midrule
-\endfirsthead
-
-% \multicolumn{7}{c}{\footnotesize{\tablename~\thetable\ --- Continued}} \\
-% \toprule
-% \textbf{Tag} & \textbf{LLR} ($p$) & \textbf{KS} ($p$) & \textbf{MWU} ($p$) & \textbf{JSD} & \textbf{Wasserstein} & \textbf{Pos-Diff} \\
-% \midrule
-\endhead
-
-% \midrule
-% \multicolumn{7}{r}{\footnotesize{(Continued on next page)}} \\
-\endfoot
-
-\bottomrule
-\endlastfoot
-
-QUE & <0.001 & <0.001 & <0.001 & 0.03 & 0.08 & 0.08 \\
-DEF & <0.001 & <0.001 & <0.001 & 0.02 & 0.07 & 0.07 \\
-EMP & <0.001 & <0.001 & <0.001 & 0.06 & 0.11 & 0.11 \\
-HAS & <0.001 & <0.001 & <0.001 & 0.04 & 0.11 & 0.11 \\
-PRO & <0.001 & <0.001 & <0.001 & 0.01 & 0.04 & 0.03 \\
-REF & <0.01 & <0.001 & <0.001 & 0.08 & 0.15 & 0.15 \\
-COL & <0.001 & >0.05 & >0.05 & 0.37 & 0.09 & 0.07 \\
-INT & <0.001 & <0.001 & <0.001 & 0.01 & 0.04 & 0.04 \\
-IST & <0.001 & <0.001 & <0.001 & 0.01 & 0.03 & 0.03 \\
-PRI & >0.05 & >0.05 & >0.05 & 0.03 & 0.02 & 0.01 \\
-QUC & <0.001 & <0.001 & <0.001 & 0.00 & 0.02 & 0.02 \\
-QUV & <0.001 & <0.001 & <0.001 & 0.01 & 0.04 & 0.04 \\
-SST & <0.001 & <0.001 & <0.05 & 0.01 & 0.01 & 0.01 \\
-EQU & <0.001 & <0.001 & <0.01 & 0.03 & 0.04 & 0.02 \\
-MOR & <0.001 & <0.001 & <0.001 & 0.01 & 0.06 & 0.06 \\
-ORD & <0.001 & <0.001 & <0.001 & 0.01 & 0.03 & 0.03 \\
-TOP & <0.001 & <0.001 & <0.001 & 0.01 & 0.05 & 0.04 \\
-APP & <0.001 & <0.001 & <0.001 & 0.01 & 0.03 & 0.02 \\
-BUT & <0.05 & <0.001 & <0.001 & 0.01 & 0.05 & 0.05 \\
-COO & <0.001 & <0.001 & <0.001 & 0.05 & 0.03 & 0.02 \\
-DXP & <0.001 & <0.001 & <0.001 & 0.07 & 0.08 & 0.06 \\
-DXT & <0.001 & <0.001 & <0.001 & 0.03 & 0.06 & 0.05 \\
-EXG & <0.001 & <0.001 & <0.001 & 0.01 & 0.03 & 0.03 \\
-EXS & <0.001 & <0.001 & >0.05 & 0.01 & 0.02 & 0.00 \\
-EXT & >0.05 & <0.001 & <0.001 & 0.00 & 0.02 & 0.02 \\
-ALT & <0.001 & <0.001 & >0.05 & 0.05 & 0.05 & 0.01 \\
-AND & <0.001 & <0.001 & <0.01 & 0.00 & 0.02 & 0.01 \\
-DIS & <0.001 & >0.05 & >0.05 & 0.01 & 0.01 & 0.01 \\
-IMP & <0.001 & <0.001 & >0.05 & 0.02 & 0.03 & 0.00 \\
-XCL & <0.001 & <0.001 & <0.001 & 0.01 & 0.04 & 0.04 \\
-NEC & <0.001 & <0.001 & <0.001 & 0.02 & 0.06 & 0.06 \\
-NOT & <0.001 & <0.001 & <0.001 & 0.01 & 0.06 & 0.06 \\
-POS & <0.001 & <0.001 & <0.001 & 0.03 & 0.10 & 0.10 \\
-ART & <0.001 & <0.001 & <0.001 & 0.01 & 0.07 & 0.07 \\
-GEO & <0.001 & <0.05 & <0.001 & 0.06 & 0.10 & 0.10 \\
-GPE & <0.001 & <0.001 & <0.001 & 0.04 & 0.11 & 0.11 \\
-GPO & <0.001 & >0.05 & >0.05 & 0.01 & 0.02 & 0.01 \\
-HAP & <0.001 & <0.05 & <0.05 & 0.19 & 0.14 & 0.14 \\
-LIT & <0.001 & >0.05 & >0.05 & 0.44 & 0.16 & 0.16 \\
-ORG & <0.001 & <0.001 & <0.001 & 0.02 & 0.07 & 0.07 \\
-PER & <0.001 & <0.001 & <0.001 & 0.01 & 0.06 & 0.06 \\
-UOM & <0.001 & <0.001 & <0.001 & 0.04 & 0.11 & 0.11 \\
-CLO & <0.001 & <0.01 & <0.001 & 0.34 & 0.26 & 0.26 \\
-DEC & >0.05 & <0.001 & <0.001 & 0.23 & 0.25 & 0.25 \\
-DOM & <0.05 & <0.001 & <0.001 & 0.13 & 0.25 & 0.25 \\
-DOW & <0.001 & <0.01 & <0.001 & 0.14 & 0.15 & 0.15 \\
-MOY & <0.05 & <0.001 & <0.001 & 0.14 & 0.26 & 0.26 \\
-YOC & <0.001 & <0.001 & <0.001 & 0.17 & 0.27 & 0.27 \\
-FUT & <0.001 & <0.01 & <0.001 & 0.01 & 0.03 & 0.03 \\
-NOW & <0.001 & <0.001 & <0.001 & 0.05 & 0.04 & 0.04 \\
-PFT & <0.001 & <0.001 & <0.001 & 0.02 & 0.07 & 0.06 \\
-PRG & <0.001 & >0.05 & >0.05 & 0.21 & 0.07 & 0.07 \\
-CON & <0.001 & <0.001 & <0.001 & 0.00 & 0.02 & 0.02 \\
-GRP & <0.001 & <0.001 & <0.001 & 0.01 & 0.05 & 0.05 \\
-ROL & <0.001 & <0.001 & <0.001 & 0.01 & 0.04 & 0.04 \\
-\end{buptlongtable}
-
-\endgroup
-
 
 \newpage
 \section{}
 \begingroup
+% Temporary: force single spacing for appendix tables only.
+\renewcommand{\arraystretch}{1.0}
+\linespread{1.0}\selectfont
 \renewcommand{\tablename}{Appendix}
 \renewcommand{\thetable}{\arabic{section}}
 % Override the global label separator (default is two spaces in the template).
@@ -325,3 +244,147 @@ GRP & 20877 & 8737 & 0.54 & 0.59 \\
 ROL & 22343 & 19941 & 0.45 & 0.49 \\
 \end{buptlongtable}
 \endgroup
+
+\newpage
+
+\section{}
+
+\begingroup
+
+=== POS, Regular Discrepancy Findings (Top 20 per subset) ===
+
+Subset: english_subset
+\#250838 | Src-Only: 0    | Gen-Only: 174  | Coverage: 0.2514
+\#360    | Src-Only: 0    | Gen-Only: 174  | Coverage: 0.2514
+\#11770  | Src-Only: 108  | Gen-Only: 0    | Coverage: 0.1561
+\#234939 | Src-Only: 101  | Gen-Only: 0    | Coverage: 0.1460
+\#162036 | Src-Only: 0    | Gen-Only: 98   | Coverage: 0.1416
+\#11231  | Src-Only: 0    | Gen-Only: 89   | Coverage: 0.1286
+\#174034 | Src-Only: 0    | Gen-Only: 78   | Coverage: 0.1127
+\#202421 | Src-Only: 75   | Gen-Only: 0    | Coverage: 0.1084
+\#142683 | Src-Only: 75   | Gen-Only: 0    | Coverage: 0.1084
+\#27546  | Src-Only: 0    | Gen-Only: 73   | Coverage: 0.1055
+\#110629 | Src-Only: 0    | Gen-Only: 73   | Coverage: 0.1055
+\#234735 | Src-Only: 0    | Gen-Only: 71   | Coverage: 0.1026
+\#200816 | Src-Only: 71   | Gen-Only: 0    | Coverage: 0.1026
+\#154039 | Src-Only: 0    | Gen-Only: 71   | Coverage: 0.1026
+\#123514 | Src-Only: 66   | Gen-Only: 0    | Coverage: 0.0954
+\#158645 | Src-Only: 65   | Gen-Only: 0    | Coverage: 0.0939
+\#1145   | Src-Only: 0    | Gen-Only: 60   | Coverage: 0.0867
+\#220094 | Src-Only: 59   | Gen-Only: 0    | Coverage: 0.0853
+\#95240  | Src-Only: 0    | Gen-Only: 59   | Coverage: 0.0853
+\#220624 | Src-Only: 0    | Gen-Only: 58   | Coverage: 0.0838
+
+Subset: chinese_subset
+\#250838 | Src-Only: 121  | Gen-Only: 0    | Coverage: 0.1749
+\#360    | Src-Only: 119  | Gen-Only: 0    | Coverage: 0.1720
+\#225542 | Src-Only: 0    | Gen-Only: 112  | Coverage: 0.1618
+\#248989 | Src-Only: 0    | Gen-Only: 101  | Coverage: 0.1460
+\#11770  | Src-Only: 0    | Gen-Only: 100  | Coverage: 0.1445
+\#33473  | Src-Only: 0    | Gen-Only: 89   | Coverage: 0.1286
+\#200816 | Src-Only: 0    | Gen-Only: 88   | Coverage: 0.1272
+\#215629 | Src-Only: 0    | Gen-Only: 85   | Coverage: 0.1228
+\#234939 | Src-Only: 0    | Gen-Only: 79   | Coverage: 0.1142
+\#160930 | Src-Only: 0    | Gen-Only: 61   | Coverage: 0.0882
+\#162036 | Src-Only: 60   | Gen-Only: 0    | Coverage: 0.0867
+\#142683 | Src-Only: 0    | Gen-Only: 58   | Coverage: 0.0838
+\#11231  | Src-Only: 57   | Gen-Only: 0    | Coverage: 0.0824
+\#204795 | Src-Only: 0    | Gen-Only: 57   | Coverage: 0.0824
+\#154039 | Src-Only: 53   | Gen-Only: 0    | Coverage: 0.0766
+\#28386  | Src-Only: 0    | Gen-Only: 53   | Coverage: 0.0766
+\#123514 | Src-Only: 0    | Gen-Only: 53   | Coverage: 0.0766
+\#114419 | Src-Only: 0    | Gen-Only: 52   | Coverage: 0.0751
+\#175495 | Src-Only: 0    | Gen-Only: 51   | Coverage: 0.0737
+\#202421 | Src-Only: 0    | Gen-Only: 50   | Coverage: 0.0723
+
+=== REF, Regular Discrepancy Findings (Top 20 per subset) ===
+
+Subset: english_subset
+\#77062  | Src-Only: 0    | Gen-Only: 136  | Coverage: 0.3716
+\#96763  | Src-Only: 130  | Gen-Only: 0    | Coverage: 0.3552
+\#225542 | Src-Only: 129  | Gen-Only: 0    | Coverage: 0.3525
+\#360    | Src-Only: 0    | Gen-Only: 128  | Coverage: 0.3497
+\#250838 | Src-Only: 0    | Gen-Only: 126  | Coverage: 0.3443
+\#200816 | Src-Only: 96   | Gen-Only: 0    | Coverage: 0.2623
+\#11770  | Src-Only: 88   | Gen-Only: 0    | Coverage: 0.2404
+\#33473  | Src-Only: 86   | Gen-Only: 0    | Coverage: 0.2350
+\#162036 | Src-Only: 0    | Gen-Only: 74   | Coverage: 0.2022
+\#174034 | Src-Only: 0    | Gen-Only: 71   | Coverage: 0.1940
+\#234939 | Src-Only: 70   | Gen-Only: 0    | Coverage: 0.1913
+\#11231  | Src-Only: 0    | Gen-Only: 68   | Coverage: 0.1858
+\#202421 | Src-Only: 67   | Gen-Only: 0    | Coverage: 0.1831
+\#142683 | Src-Only: 65   | Gen-Only: 0    | Coverage: 0.1776
+\#221119 | Src-Only: 64   | Gen-Only: 0    | Coverage: 0.1749
+\#154039 | Src-Only: 0    | Gen-Only: 61   | Coverage: 0.1667
+\#110629 | Src-Only: 0    | Gen-Only: 59   | Coverage: 0.1612
+\#76600  | Src-Only: 55   | Gen-Only: 0    | Coverage: 0.1503
+\#256135 | Src-Only: 54   | Gen-Only: 0    | Coverage: 0.1475
+\#210511 | Src-Only: 0    | Gen-Only: 52   | Coverage: 0.1421
+
+Subset: chinese_subset
+\#172478 | Src-Only: 0    | Gen-Only: 84   | Coverage: 0.2295
+\#100959 | Src-Only: 0    | Gen-Only: 69   | Coverage: 0.1885
+\#3207   | Src-Only: 0    | Gen-Only: 64   | Coverage: 0.1749
+\#49213  | Src-Only: 0    | Gen-Only: 63   | Coverage: 0.1721
+\#123860 | Src-Only: 0    | Gen-Only: 63   | Coverage: 0.1721
+\#225542 | Src-Only: 0    | Gen-Only: 61   | Coverage: 0.1667
+\#96763  | Src-Only: 0    | Gen-Only: 59   | Coverage: 0.1612
+\#200816 | Src-Only: 0    | Gen-Only: 53   | Coverage: 0.1448
+\#215629 | Src-Only: 0    | Gen-Only: 52   | Coverage: 0.1421
+\#248989 | Src-Only: 0    | Gen-Only: 50   | Coverage: 0.1366
+\#188184 | Src-Only: 0    | Gen-Only: 47   | Coverage: 0.1284
+\#234939 | Src-Only: 0    | Gen-Only: 44   | Coverage: 0.1202
+\#85379  | Src-Only: 0    | Gen-Only: 43   | Coverage: 0.1175
+\#11770  | Src-Only: 0    | Gen-Only: 41   | Coverage: 0.1120
+\#1387   | Src-Only: 0    | Gen-Only: 39   | Coverage: 0.1066
+\#234361 | Src-Only: 0    | Gen-Only: 36   | Coverage: 0.0984
+\#33473  | Src-Only: 0    | Gen-Only: 34   | Coverage: 0.0929
+\#110608 | Src-Only: 0    | Gen-Only: 34   | Coverage: 0.0929
+\#89920  | Src-Only: 0    | Gen-Only: 32   | Coverage: 0.0874
+\#105559 | Src-Only: 0    | Gen-Only: 30   | Coverage: 0.0820
+
+=== YOC, Regular Discrepancy Findings (Top 20 per subset) ===
+
+Subset: chinese_subset
+\#43805  | Src-Only: 0    | Gen-Only: 127  | Coverage: 0.1140
+\#225542 | Src-Only: 0    | Gen-Only: 122  | Coverage: 0.1095
+\#105559 | Src-Only: 0    | Gen-Only: 108  | Coverage: 0.0969
+\#110608 | Src-Only: 0    | Gen-Only: 96   | Coverage: 0.0862
+\#234939 | Src-Only: 0    | Gen-Only: 88   | Coverage: 0.0790
+\#40809  | Src-Only: 0    | Gen-Only: 87   | Coverage: 0.0781
+\#200816 | Src-Only: 0    | Gen-Only: 80   | Coverage: 0.0718
+\#134307 | Src-Only: 0    | Gen-Only: 75   | Coverage: 0.0673
+\#255837 | Src-Only: 0    | Gen-Only: 70   | Coverage: 0.0628
+\#111699 | Src-Only: 0    | Gen-Only: 67   | Coverage: 0.0601
+\#215629 | Src-Only: 0    | Gen-Only: 64   | Coverage: 0.0575
+\#261759 | Src-Only: 0    | Gen-Only: 62   | Coverage: 0.0557
+\#1387   | Src-Only: 0    | Gen-Only: 60   | Coverage: 0.0539
+\#89209  | Src-Only: 0    | Gen-Only: 56   | Coverage: 0.0503
+\#85379  | Src-Only: 0    | Gen-Only: 114  | Coverage: 0.1032
+\#157719 | Src-Only: 1    | Gen-Only: 204  | Coverage: 0.1840
+\#33473  | Src-Only: 1    | Gen-Only: 177  | Coverage: 0.1598
+\#123860 | Src-Only: 1    | Gen-Only: 127  | Coverage: 0.1149
+\#3207   | Src-Only: 1    | Gen-Only: 120  | Coverage: 0.1086
+\#127646 | Src-Only: 0    | Gen-Only: 57   | Coverage: 0.0521
+
+Subset: english_subset
+\#250838 | Src-Only: 0    | Gen-Only: 403  | Coverage: 0.3618
+\#162036 | Src-Only: 0    | Gen-Only: 313  | Coverage: 0.2810
+\#11231  | Src-Only: 0    | Gen-Only: 306  | Coverage: 0.2747
+\#154039 | Src-Only: 0    | Gen-Only: 232  | Coverage: 0.2083
+\#234735 | Src-Only: 0    | Gen-Only: 230  | Coverage: 0.2065
+\#110629 | Src-Only: 0    | Gen-Only: 228  | Coverage: 0.2047
+\#200816 | Src-Only: 214  | Gen-Only: 0    | Coverage: 0.1921
+\#161106 | Src-Only: 0    | Gen-Only: 213  | Coverage: 0.1912
+\#76600  | Src-Only: 196  | Gen-Only: 0    | Coverage: 0.1759
+\#15761  | Src-Only: 0    | Gen-Only: 184  | Coverage: 0.1652
+\#45339  | Src-Only: 0    | Gen-Only: 164  | Coverage: 0.1472
+\#220479 | Src-Only: 0    | Gen-Only: 160  | Coverage: 0.1436
+\#11770  | Src-Only: 159  | Gen-Only: 0    | Coverage: 0.1427
+\#251789 | Src-Only: 0    | Gen-Only: 153  | Coverage: 0.1373
+\#142683 | Src-Only: 144  | Gen-Only: 0    | Coverage: 0.1293
+\#140864 | Src-Only: 0    | Gen-Only: 137  | Coverage: 0.1230
+\#168264 | Src-Only: 0    | Gen-Only: 137  | Coverage: 0.1230
+\#231234 | Src-Only: 0    | Gen-Only: 134  | Coverage: 0.1203
+\#51198  | Src-Only: 0    | Gen-Only: 132  | Coverage: 0.1185
+\#138958 | Src-Only: 0    | Gen-Only: 132  | Coverage: 0.1185

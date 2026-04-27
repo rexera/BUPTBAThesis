@@ -1,0 +1,121 @@
+\chapter{Results and Discussion}
+
+%% 这里需要一个总括段
+
+\section{Semantics-Based Method for Word Order Asymmetry}
+
+To address the first research question, how a corpus-driven paradigm can enable semantically grounded E-C word order comparison, this study constructs a ``flat semantic annotation $+$ intra-sentence relative position'' framework. By applying Universal Semantic Tagging (UST) to million-token comparable corpora, the methodology extracts comprehensive semantic categories, standardizes the annotation hierarchy across both languages, and computes chunk-level intra-sentence relative positions for statistical testing and visualization. This section reports the empirical validation of this approach through tagger performance evaluation, tag inventory analysis, and distributional characterization of the annotated data.
+
+\subsection{Tagger Performance Evaluation}
+
+%% --- Table 2: Tagger Performance ---
+
+\begin{bupttable}{UST tagger performance and reliability metrics}{tab:tagger-performance}
+    \begin{tabularx}{\textwidth}{l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+    \toprule
+    \textbf{Metric} & \textbf{Description} & \textbf{Performance} \\
+    \midrule
+    Test Accuracy & 5-fold cross-validation & English: 93.11\% $\pm$ 0.18; Chinese: 90.10\% $\pm$ 0.53 \\
+    Cohen's Kappa ($\kappa$) & Inter-annotator agreement & 0.82 \\
+    Human-Machine Corr. & Tagger vs.\ human consensus & English: 0.94; Chinese: 0.91 \\
+    APA & 5-fold avg.\ pairwise agreement & 0.94 \\
+    \bottomrule
+    \end{tabularx}
+\end{bupttable}
+
+The tagger achieves a final testing accuracy of 93.11\% $\pm$ 0.18 for English and 90.10\% $\pm$ 0.53 for Chinese (see Table \ref{tab:tagger-performance}). Three reliability dimensions further validate the annotation pipeline. First, inter-annotator agreement reaches a Cohen's Kappa of 0.82, exceeding the conventional threshold (0.80) for ``almost perfect agreement'' \cite{landis_measurement_1977}, which confirms that the UST categories are sufficiently distinct and operationally definable for independent human annotators. Second, human-machine correlation scores of 0.94 (English) and 0.91 (Chinese) indicate that the tagger reproduces human semantic judgments at production-grade fidelity. Third, the Average Pairwise Agreement (APA) of 0.94 across five model variants demonstrates that the annotation output is internally stable and independent of training data fold variations. Together, these metrics establish a reliable foundation for subsequent large-scale distributional analysis.
+
+\subsection{Tag Distribution Analysis}
+
+%% --- Table 1: Tag Inventory ---
+
+\begin{bupttable}{UST tag inventory at training and annotation stages}{tab:tag-inventory}
+    \begin{tabularx}{\textwidth}{l l r >{\raggedright\arraybackslash}X}
+    \toprule
+    \textbf{Stage} & \textbf{Category} & \textbf{N} & \textbf{Tags} \\
+    \midrule
+    \multirow[t]{3}{*}{Training} & Shared & 59 & {\footnotesize ALT, AND, APP, ART, BUT, CLO, COL, CON, COO, DEC, DEF, DIS, DOM, DOW, DXP, DXT, EMP, EQU, EXG, EXS, EXT, FUT, GEO, GPE, GPO, GRP, HAP, HAS, IMP, INT, IST, LES, LIT, MOR, MOY, NEC, NIL, NOT, NOW, ORD, ORG, PER, PFT, POS, PRG, PRI, PRO, PST, QUC, QUE, QUV, REF, REL, ROL, SST, TOP, UOM, XCL, YOC} \\
+    & Chinese & 29 & {\footnotesize AIM, ALR, AMD, BUR, COM, DAT, DET, DEV, DEX, DOS, DXC, DXD, DXO, DYM, EXR, EXY, FES, FRP, ITJ, MAN, MEM, MOC, MOD, NTH, OBJ, OST, PFG, RES, SCO} \\
+    & English & 6 & {\footnotesize BOT, DEG, ENS, EPS, NNP, SUB} \\
+    \midrule
+    \multirow[t]{3}{*}{Annotation} & Shared & 55 & {\footnotesize ALT, AND, APP, ART, BUT, CLO, COL, CON, COO, DEC, DEF, DIS, DOM, DOW, DXP, DXT, EMP, EQU, EXG, EXS, EXT, FUT, GEO, GPE, GPO, GRP, HAP, HAS, IMP, INT, IST, LIT, MOR, MOY, NEC, NOT, NOW, ORD, ORG, PER, PFT, POS, PRG, PRI, PRO, QUC, QUE, QUV, REF, ROL, SST, TOP, UOM, XCL, YOC} \\
+    & Chinese & 9 & {\footnotesize AIM, COM, DAT, ITJ, MAN, MOD, NTH, OBJ, RES} \\
+    & English & 1 & {\footnotesize DEG} \\
+    \bottomrule
+    \end{tabularx}
+\end{bupttable}
+
+Statistical evaluation of the training data reveals that English and Chinese share 59 functional tags, with 29 tags unique to Chinese and 6 unique to English (shown in Table \ref{tab:tag-inventory})\footnote{The open-source training annotations offered by \citet{li_universal_2021} include a number of tag labels that fall outside the formally defined UST tagset, likely introduced during iterative annotation development. All tags observed in our full-scale annotation, however, fall almost strictly within the published UST system, confirming that the annotation pipeline produces theoretically well-grounded outputs.}. This high overlap confirms the cross-lingual applicability of the UST framework. During full-scale annotation of the comparable corpora, 55 tags were shared, 9 appeared exclusively in the Chinese corpus, and 1 appeared exclusively in the English corpus. The slight reduction from the training-stage tag count is a natural consequence of corpus genre constraints, while ``NIL'' (Empty or Semantically Null Elements, covering punctuation and semantically vacuous tokens) is additionally excluded from positional analysis by design. The attrition of Chinese-specific tags from 29 to 9 reflects that many Chinese-specific tags introduced for taxonomic completeness in the original UST Chinese extension \cite{li_universal_2021} do not appear in the genre-balanced comparable corpus, and therefore do not affect cross-lingual comparison.
+
+
+
+%% --- Table 3: Language-Specific Tags ---
+
+\begin{bupttable}{Language-specific tags in annotation data}{tab:lang-specific-tags}
+    \begin{tabularx}{\textwidth}{l >{\raggedright\arraybackslash}X l l r}
+    \toprule
+    \textbf{Tag} & \textbf{Full Name} & \textbf{Cat.} & \textbf{Lang.} & \textbf{Freq.} \\
+    \midrule
+    MOD & Modification markers & ADD & CN & 61,889 \\
+    OBJ & Object-related adjuncts & ADD & CN & 9,369 \\
+    MAN & Manner adjuncts & ADD & CN & 5,930 \\
+    AIM & Aim or purpose adjuncts & ADD & CN & 1,725 \\
+    RES & Reason adjuncts & ADD & CN & 1,512 \\
+    COM & Comparison adjuncts & ADD & CN & 637 \\
+    NTH & Other proper name types & NAM & CN & 66 \\
+    ITJ & Interjections and exclamations & ACT & CN & 38 \\
+    DAT & Full date expressions & TIM & CN & 1 \\
+    \midrule
+    DEG & Degree expressions & ATT & EN & 71 \\
+    \bottomrule
+    \end{tabularx}
+
+    \vspace{4pt}
+    \raggedright\footnotesize
+    \textit{Note:} Cat.\ = UST super-category; Freq.\ = raw token count in the annotation corpus. ADD = Additional Adjuncts, NAM = Named Entities, ACT = Speech Acts, TIM = Temporal Entities, ATT = Attributes.
+
+\end{bupttable}
+
+Table \ref{tab:lang-specific-tags} enumerates all 10 language-specific tags that emerged during annotation, together with their UST definitions and respective frequencies. A striking pattern is that six of the nine Chinese-specific tags belong to the Additional Adjuncts (ADD) category: Modification Markers (MOD), Object-related Adjuncts (OBJ), Manner Adjuncts (MAN), Aim or Purpose Adjuncts (AIM), Reason Adjuncts (RES), and Comparison Adjuncts (COM). These tags capture adverbial functions that Chinese encodes through distinct structural particles and serial verb constructions. MOD alone accounts for 61,889 occurrences, reflecting the pervasive use of structural particles 的, 地, and 得 as modification markers, a syntactic device with no single English counterpart. English distributes the corresponding functions across prepositional phrases, relative clauses, and adverbial suffixes, which are already captured by shared tags such as Intersective Adjectives (``IST''), Implicational Connectives (``IMP''), and Equative Constructions (``EQU''). The exclusion of these ADD tags from cross-lingual comparison is therefore principled: they represent genuine typological gaps where one-to-one semantic mapping is structurally impossible, and forcing alignment would introduce systematic distortion\footnote{Notably, the ADD category may well be one of the domains where English and Chinese diverge most substantially in the organization of informational expression, and is precisely the kind of asymmetry this research is motivated to uncover. Constructing valid cross-lingual functional equivalents for these tags, however, requires a dedicated mapping procedure that goes beyond the scope of the present study and risks introducing analytic distortion if undertaken prematurely. Future research could develop such a mapping, for instance, by aligning Chinese modification particles to their English distributional correlates through parallel corpus evidence.}.
+
+The remaining language-specific tags, i.e., Other Proper Name Types (NTH, $n=66$), Interjections (ITJ, $n=38$), Full Date Expressions (DAT, $n=1$), and Degree Expressions (DEG, $n=71$), are excluded on empirical grounds. Their occurrence counts are insufficient for reliable distributional analysis, a threshold that applies regardless of which language they belong to. 
+
+In general, this outcome is consistent with UST's original design intent: certain tags were introduced for taxonomic completeness across diverse text types, and their low frequency in genre-balanced corpora does not diminish the system's coverage of core semantic functions. The UST framework was proposed and manually annotated in 2021 \cite{li_universal_2021}, a period when large-scale automated annotation tools were far less mature than they are today. The meticulous hand-annotation effort across thousands of sentences in two typologically distant languages represents a foundational contribution that made the present computational study possible. Where the original training data occasionally exhibits annotator uncertainty on rare tags, this reflects the inherent difficulty of fine-grained semantic categorization at scale, a challenge that persists even with current tools. The present study's computational scaling of UST, including automated tagger training and annotation, is a natural extension enabled by the groundwork that earlier manual efforts laid.
+
+
+%% --- Table 4: Tag Distribution Summary ---
+
+\begin{bupttable}{Descriptive statistics of tag frequency distributions in annotation data}{tab:tag-distribution}
+    \begin{tabularx}{\textwidth}{l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X r r r}
+    \toprule
+    \textbf{Corpus} & \textbf{Max (Tag)} & \textbf{Min (Tag)} & \textbf{Mean} & \textbf{Median} & \textbf{Variance} \\
+    \midrule
+    ToRCH & 201,428 (CON) & 6 (LIT) & 16,402 & 4,615 & $1.36 \times 10^{9}$ \\
+    CROWN & 175,974 (CON) & 12 (COL) & 13,867 & 4,982 & $7.50 \times 10^{8}$ \\
+    \bottomrule
+    \end{tabularx}
+
+    \vspace{4pt}
+    \raggedright\footnotesize
+    \textit{Note:} Statistics are computed over the 55 shared tags. CON = General Concepts; LIT = Literally Used Proper Names; COL = Color Descriptors. For the complete per-tag frequency and mean position data, see Appendix \ref{tab:tag_counts}.
+
+\end{bupttable}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\textwidth]{figures/EDA/count_by_tag.pdf}
+    \caption{Frequency distribution of 55 shared UST tags across both corpora}
+    \label{fig:tag_freq_distribution}
+\end{figure}
+
+Table \ref{tab:tag-distribution} and Figure \ref{fig:tag_freq_distribution} present the distributional profile of the 55 shared tags across both corpora. The figure plots tag frequencies on a logarithmic scale, itself a reflection of the extreme variance at issue: even on a log axis, the profile spans roughly four orders of magnitude, from single-digit counts to over 200,000. Despite this range, the two corpora track each other closely across the majority of tags, with the ToRCH and CROWN lines moving largely in parallel. This co-movement confirms that the annotated distributions are structurally consistent, and that the UST scheme yields comparable outputs across two independently compiled corpora. At the same time, individual tags exhibit sharp divergences between the two lines. 
+
+Visible separation points correspond precisely to the typologically asymmetric categories identified in the frequency analysis: Chinese displays disproportionately high counts for coordination (COO: 90,167 vs.\ 10,848), spatial deixis (DXP: 27,224 vs.\ 1,086), and the progressive-perfect complex (PFT: 16,704 vs.\ 1,039), while English shows dominance in definite determiners (DEF: 60,288 vs.\ 5,539), disjunctive quantifiers (DIS: 33,182 vs.\ 1,646), and progressive eventive forms (EXG: 2,893 vs.\ 21,693). The mean-to-median ratio further quantifies the overall concentration: in ToRCH, the mean (16,402) exceeds the median (4,615) by a factor of 3.55; in CROWN, the ratio is 2.78 (13,867 vs.\ 4,982). The variance in ToRCH ($1.36 \times 10^{9}$) is nearly double that of CROWN ($7.50 \times 10^{8}$), indicating that the Chinese corpus distributes semantic labor more unevenly, concentrating mass in a smaller set of dominant categories. For high-frequency tags, the large sample sizes yield robust statistical power in subsequent hypothesis testing; for low-frequency tags (e.g., LIT, COL, HAP), distributional results are interpreted with caution. On balance, the annotated dataset is viable for cross-lingual comparison: the 55 shared tags span all 13 UST categories, and the dominant pattern of cross-lingual parallelism with localized divergence is precisely the empirical structure required for principled distributional analysis.
+
+\subsection{Analytical Operability and Practical Implications}
+
+The validation results presented above, spanning tagger accuracy, tag inventory overlap, and distributional consistency across independently compiled corpora, collectively establish the methodological viability of the UST-based framework. By grounding the annotation in a high-coverage, cross-linguistically stable tagset and confirming its fidelity through multiple reliability metrics, the framework acquires the analytical properties that make the subsequent quantitative phase tractable and the findings transferable to broader applications.
+
+In terms of operability, for any given sentence, the UST tagger outputs a single-level, flat, non-nested, exhaustive, and mutually exclusive sequence of functional tags across words or characters. By defining functional chunks strictly through semantic expression, independent of syntactic parsing constraints, the framework mitigates the mismatch risks inherent to applying Indo-European-centric syntactic models to Chinese. This mirrors the shared ``informational expression neural impulses'' bridging human language formulation and machine natural language modeling. Consequently, the quantitative phase seamlessly executes uniform static positioning analysis (probability densities, JSD, and statistical testing) alongside dynamic sequential analysis (semantic transition heatmaps and node networks) across both languages, enabling a multidimensional word order contrast.
+
+Unlike traditional POS tagging or full parsing which yield abstract grammatical properties, Wmatrix which provides coarse semantic domains, or Semantic Role Labeling which exclusively models predicate-centered argument structures, UST annotates fine-grained semantic expression sequences. It accurately delineates the linear structure of informational flow, uncovering explicit word order preferences at the semantic chunk level. This trajectory structurally aligns with the ``chunking'' method in L2 pedagogy, as well as the semantic feature embeddings and ``next-token prediction'' objectives of autoregressive language models. Thus, it carries practical implications for second language acquisition, translation studies, and neural language modeling.
