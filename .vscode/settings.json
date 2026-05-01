@@ -2,7 +2,7 @@
     "latex-workshop.latex.tools": [
         {
             "name": "xelatex",
-            "command": "xelatex",
+            "command": "/Library/TeX/texbin/xelatex",
             "args": [
                 "-synctex=1",
                 "-interaction=nonstopmode",
@@ -13,7 +13,7 @@
         },
         {
             "name": "biber",
-            "command": "biber",
+            "command": "/Library/TeX/texbin/biber",
             "args": [
                 "%DOCFILE%"
             ],
@@ -56,6 +56,7 @@
         "*.bcf",
         "*.synctex.gz"
     ],
+    "latex-workshop.latex.clean.method": "glob",
     "latex-workshop.latex.autoClean.run": "onBuilt",
     "latex-workshop.latex.autoBuild.run": "never"
 }
