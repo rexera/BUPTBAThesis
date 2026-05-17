@@ -22,16 +22,16 @@
 \includepdf[pages=-]{docs/cover.pdf}  
 
 % 任务书
-\blankmatter
-\includepdf[pages=-]{docs/task.pdf}  
+% \blankmatter
+% \includepdf[pages=-]{docs/task.pdf}  
 
 % 成绩评定表
 % \blankmatter
 % \includepdf[pages=-]{docs/scoreTable.pdf}  
 
 % 诚信声明
-% \blankmatter
-% \includepdf[pages=-]{docs/statement.pdf} 
+\blankmatter
+\includepdf[pages=-]{docs/statement.pdf} 
 
 \input{0_title_and_acknowledgements.cfg}    % Main items 
 \include{1_abstract}  % Abstract
@@ -64,12 +64,12 @@
 \newpage
 
 % Chapter 3 Results and Discussion
-\input{5_1_semantics_method}
-\input{5_2_distributional}
-\input{5_3_llm_reproduction}
+\input{5_semantic_benchmark}
+\input{6_distributional}
+\input{7_llm_reproduction}
 
 % Conclusion
-\include{6_conclusion}
+\include{8_conclusion}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%% Main Area Ends %%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -89,7 +89,7 @@
 \normalsize\thankwords
 
 % Appendix
-\include{7_appendix}
+\include{9_appendix}
 
 % 从此处起，附录之后的材料不再写入目录（保留正文命令本身，仅屏蔽目录写入）。
 \begingroup

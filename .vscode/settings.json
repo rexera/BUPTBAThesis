@@ -53,10 +53,10 @@
         "*.log",
         "*.fdb_latexmk",
         "*.run.xml",
-        "*.bcf",
-        "*.synctex.gz"
+        "*.bcf"
     ],
     "latex-workshop.latex.clean.method": "glob",
     "latex-workshop.latex.autoClean.run": "onBuilt",
-    "latex-workshop.latex.autoBuild.run": "never"
+    "latex-workshop.latex.autoBuild.run": "never",
+    "latex-workshop.view.pdf.viewer": "tab"
 }
