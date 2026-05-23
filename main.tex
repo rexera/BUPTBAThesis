@@ -19,15 +19,7 @@
 
 % 封面
 \blankmatter
-\includepdf[pages=-]{docs/cover.pdf}  
-
-% 任务书
-% \blankmatter
-% \includepdf[pages=-]{docs/task.pdf}  
-
-% 成绩评定表
-% \blankmatter
-% \includepdf[pages=-]{docs/scoreTable.pdf}  
+\includepdf[pages=-]{docs/cover.pdf}   
 
 % 诚信声明
 \blankmatter
@@ -97,21 +89,40 @@
 \let\addcontentsline\@gobblethree
 \makeatother
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 过程性材料 %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% 任务书
+\blankmatter
+\includepdf[pages=-]{docs/task.pdf}  
 
 % 开题报告
 \blankmatter
-\phantomsection\addcontentsline{toc}{chapter}{开题报告}
 \includepdf[pages=-]{docs/openingReport.pdf}
 
 % % 中期检查表
 \blankmatter
-\phantomsection\addcontentsline{toc}{chapter}{中期检查表}
 \includepdf[pages=-]{docs/interimReport.pdf}
+
+%%% 查重报告：知网PDF是锁定的，无法直接插入。
+% \blankmatter
+% \includepdf[pages=-]{docs/plagiarismReport.pdf}
+
+%%% 格式检测报告：同上。
+% \blankmatter
+% \includepdf[pages=-]{docs/formatReport.pdf}
+
+%% 答辩申请表
+\blankmatter
+\includepdf[pages=-]{docs/defenseApplication.pdf}
+
+% 成绩评定表
+% \blankmatter
+% \includepdf[pages=-]{docs/scoreTable.pdf} 
 
 % % 教师指导毕业设计（论文）记录表
 \blankmatter
-\phantomsection\addcontentsline{toc}{chapter}{教师指导毕业设计（论文）记录表}
 \includepdf[pages=-]{docs/guidance.pdf}
+
 
 \endgroup
 \end{document}

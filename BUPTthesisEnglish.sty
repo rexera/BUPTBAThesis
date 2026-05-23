@@ -17,6 +17,17 @@
 \setsansfont[Mapping=tex-text]{Arial}
 \setmonofont{Courier New}
 
+% CJK font family (prefer Windows-style Songti when available)
+\IfFontExistsTF{SimSun}{
+  \setCJKmainfont{SimSun}
+}{
+  \IfFontExistsTF{Songti SC}{
+    \setCJKmainfont{Songti SC}
+  }{
+    \setCJKmainfont{STSong}
+  }
+}
+
 % Font size
 \newcommand{\chuhao}{\zihao{0}}
 \newcommand{\xiaochuhao}{\zihao{-0}}
