@@ -100,6 +100,8 @@ This methodology necessitates a strict one-to-one binding between the SAE and th
 
 \section{Research Procedures}
 
+The translation from theoretical framework to empirical practice involves a sequence of methodological commitments whose validity is mutually dependent. Tagger reliability conditions the integrity of the positional distributions it generates; the quality of those distributions determines the salience of the translation pairs submitted to mechanistic probing; and both rest on corpora whose genre balance and preprocessing consistency are independently verifiable. This section presents the operational realization of each commitment, specifying the decisions made at each stage and the criteria applied to evaluate their adequacy.
+
 \subsection{Annotation Scheme and Tagger Preparation}
 
 The Universal Semantic Tagging (UST) framework serves as the annotation scheme for this study, designed to capture cross-lingual semantic universals beyond surface syntactic variations. The system encompasses 13 major semantic categories, including Events (EVE), Named Entities (NAM), Tense \& Aspect (TNS), Deixis (DXS), Attributes (ATT), Unnamed Entities (UNE), Discourse (DSC), Logical Relations (LOG), Modality (MOD), Comparatives (COM), Anaphora (ANA), Temporal Entities (TIM), and Speech Acts (ACT), which are further stratified into 66 specific functional tags\footnote{Refer to Appendix \ref{tab:ust_tagset} for the complete tagset.} \citep{li_universal_2021}. This granular taxonomy allows for the decomposition of sentences into linear sequences of functional chunks, thereby operationalizing the abstract concept of ``information flow'' into computable units, and appropriately hosting E-C word order asymmetry and informational transformation, as exemplified in Figure \ref{fig:ust-eg}.
@@ -149,23 +151,23 @@ The first analytical dimension examines the static positional preferences of ind
         G = 2 \sum_{i=1}^{2} \sum_{j=1}^{2} O_{ij} \ln\left(\frac{O_{ij}}{E_{ij}}\right)
     \end{equation}
     Here, $i$ indexes the language (English vs. Chinese) and $j$ indexes the tag class (target tag vs. all remaining tags), so the summation explicitly ranges over the four cells of the contingency table.
-    A higher $G$ value indicates stronger divergence from expected equivalence, reflecting the tag's degree of cross-lingual representational asymmetry. Under the null hypothesis, $G$ is asymptotically distributed as $\chi^2$ with 1 degree of freedom, so we treat $G$ as the test statistic and compute the right-tail p-value as $p = 1 - F_{\chi^2_1}(G)$, where $F_{\chi^2_1}(\cdot)$ is the cumulative distribution function (CDF) of the $\chi^2$ distribution with 1 degree of freedom. The null hypothesis is rejected when $p < \alpha$ (equivalently, when $G > \chi^2_{1,\,1-\alpha}$).
+    A higher $G$ value indicates stronger divergence from expected equivalence, reflecting the tag's degree of cross-lingual representational asymmetry. Under the null hypothesis, $G$ is asymptotically distributed as $\chi^2$ with 1 degree of freedom, so we treat $G$ as the test statistic and compute the right-tail p-value as $p = 1 - F_{\chi^2_1}(G)$, where $F_{\chi^2_1}(\cdot)$ is the cumulative distribution function (CDF)\footnote{CDF (cumulative distribution function): $F(x) = P(X \le x)$, the probability that a random variable $X$ is less than or equal to $x$.} of the $\chi^2$ distribution with 1 degree of freedom. The null hypothesis is rejected when $p < \alpha$ (equivalently, when $G > \chi^2_{1,\,1-\alpha}$).
 
-(2) Kolmogorov-Smirnov (KS) Test: This non-parametric test measures shape variation between positional distributions, evaluating whether the intra-sentence positional preferences of a semantic tag originate from the same underlying distribution in both languages. We construct empirical CDFs of relative positions within $[0, 1]$ for English ($F_E$) and Chinese ($F_C$), where each CDF captures the proportion of tag occurrences at or before a given position $x$. The test statistic $D$ is the supremum of their absolute difference:
+(2) Kolmogorov-Smirnov (KS) Test: This non-parametric test measures shape variation between positional distributions, evaluating whether the intra-sentence positional preferences of a semantic tag originate from the same underlying distribution in both languages. We construct empirical CDFs of relative positions within $[0, 1]$ for English ($F_E$) and Chinese ($F_C$), where each CDF captures the proportion of tag occurrences at or before a given position $x$ (i.e., $X \le x$). The test statistic $D$ is the supremum of their absolute difference:
         \begin{equation}
             D = \sup_x |F_E(x) - F_C(x)|
         \end{equation}
-        By targeting the point of maximum deviation, the test captures distributional shape discrepancies independently of central tendency. The null hypothesis of distributional equivalence is rejected at significance level $\alpha$ when:
+        By targeting the point of maximum deviation, the test captures distributional shape discrepancies independently of central tendency. Given a significance level $\alpha$, we look up the Kolmogorov critical coefficient $c(\alpha)$ and reject the null hypothesis of distributional equivalence when:
         \begin{equation}
             D > c(\alpha) \sqrt{\frac{n_E + n_C}{n_E \cdot n_C}}
         \end{equation}
         where $c(\alpha)$ is the critical coefficient from the Kolmogorov distribution, and $n_E$, $n_C$ are the per-corpus sample sizes for the tag. Rejection indicates that the tag exhibits a statistically significant spatial displacement between the two languages.
 
-(3) Mann-Whitney U (MWU) Test: This two-sided non-parametric test determines directional positional precedence, assessing whether a tag structurally appears earlier or later in a sentence across languages. It evaluates stochastic dominance: whether a randomly drawn relative position from one corpus tends to precede or follow one drawn from the other. All relative positional values of the target tag from both corpora are pooled and assigned ascending numeric ranks $r_i$ (average ranks for ties), yielding rank sums $R_E = \sum_{i\in E} r_i$ and $R_C = \sum_{i\in C} r_i$. The rank sums for English ($R_E$) and Chinese ($R_C$) are then used to compute the U statistics:
+(3) Mann-Whitney U (MWU) Test: This two-sided non-parametric test determines directional positional precedence, assessing whether a tag structurally appears earlier or later in a sentence across languages. It evaluates stochastic dominance: whether a randomly drawn relative position from one corpus tends to precede or follow one drawn from the other. We first pool all relative positional values of the target tag from both corpora into one combined list. We then sort this list in ascending order and assign a rank to each observation, using average ranks for ties. Each observation retains its language label (English or Chinese), so the ranked list can be split back into two groups. The sum of ranks for English is denoted as $R_E = \sum_{i\in E} r_i$, and the sum of ranks for Chinese is denoted as $R_C = \sum_{i\in C} r_i$. The rank sums for English ($R_E$) and Chinese ($R_C$) are then used to compute the U statistics:
     \begin{equation}
         U_E = R_E - \frac{n_E(n_E+1)}{2}, \quad U_C = R_C - \frac{n_C(n_C+1)}{2}
     \end{equation}
-    where $n_E$ and $n_C$ are the per-corpus sample sizes and $U_E + U_C = n_E n_C$. The test evaluates $U = \min(U_E, U_C)$. Given the sample sizes in our corpora, the null distribution is approximated by a normal distribution with
+    where $n_E$ and $n_C$ are the per-corpus sample sizes. The test evaluates $U = \min(U_E, U_C)$. Given the sample sizes in our corpora, the null distribution is approximated by a normal distribution with
     \begin{equation}
         \mu_U = \frac{n_E n_C}{2}, \quad \sigma_U = \sqrt{\frac{n_E n_C (n_E + n_C + 1)}{12}}
     \end{equation}
@@ -208,12 +210,7 @@ The quantitative results drive a comparative visualization pipeline structured a
 
 (2) Transition probability heatmaps: To model sequential interaction between semantic units, we compute the conditional probability $P(\text{tag}_{j} \mid \text{tag}_{i})$, i.e., the likelihood of category $j$ immediately following category $i$. Tags are included only when their combined frequency across corpora meets or exceeds the 75\% percentile threshold. Transition matrices are computed on a shared probability scale to ensure cross-corpus comparability, with color bounds set to the lowest non-zero and highest conditional probability observed across either corpus.
 
-(3) Directed node network graphs: Sequential topologies are visualized as directed node graphs, restricted to tag pairs satisfying the same 75\% percentile frequency threshold. Layout is computed via a spring algorithm capped at 250 iterations with elasticity constant $k$ = 0.5. Node sizes scale against a global maximum frequency using 
-    \begin{equation}
-        \text{Node Size} = 150 + \left(\frac{\text{Frequency}}{\text{Global Max}}\right) \times 3000
-    \end{equation}
-    Directed edges are drawn only for transitions with conditional probability $P \geq$ 0.1.
-
+(3) Directed node network graphs: Sequential topologies are visualized as directed node graphs, restricted to tag pairs satisfying the same 75\% percentile frequency threshold. Layout is computed via a spring algorithm capped at 250 iterations with elasticity constant $k$ = 0.5. Node sizes scale against a global maximum frequency, and directed edges are drawn only for transitions with conditional probability $P \geq$ 0.1.
 
 \subsection{LLM Reproduction and Mechanistic Monitoring}
 

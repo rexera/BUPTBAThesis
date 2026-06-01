@@ -1,6 +1,11 @@
 \chapter{Distributional Universals and Specificties}
 
+The annotated corpora yield a dataset in which over two million tokens across both languages are decomposed into flat sequences of semantic functional chunks, each assigned its UST category and a normalized intra-sentence relative position. This chapter interrogates what those sequences reveal about the typological word order profiles of English and Chinese at the informational level: the distributional positions of functional chunks across the sentence, the directional asymmetries and convergences that constitute the typological contrast, and the sequential transitions that characterize how each language strings semantic categories together in discourse. 
+
 \section{Statistical Testing and Significance Distributions}
+
+This section applies a tripartite testing battery in conjunction with three distributional distance metrics to establish not only which chunk categories show statistically reliable positional differences across languages, but also which show differences large enough to constitute substantive typological asymmetries. The distinction between statistical detection and practical effect size is central to the interpretive argument developed throughout this chapter.
+
 \subsection{Tests and Effect Sizes Analysis}
 
 To examine the intra-sentence relative position distributions of English and Chinese UST chunks, this study employed a triple statistical testing framework: Log-Likelihood Ratio (LLR) tests to measure differences in chunk representativeness, Kolmogorov-Smirnov (KS) tests to evaluate variances in probability distribution shapes, and Mann-Whitney U (MWU) tests to assess positional order discrepancies.
@@ -42,64 +47,65 @@ Statistical results in Table \ref{tab:tag_test} indicate that the vast majority 
 \bottomrule
 \endlastfoot
 
-QUE & <0.001 & <0.001 & <0.001 & 0.03 & 0.08 & 0.08 \\
-DEF & <0.001 & <0.001 & <0.001 & 0.02 & 0.07 & 0.07 \\
-EMP & <0.001 & <0.001 & <0.001 & 0.06 & 0.11 & 0.11 \\
-HAS & <0.001 & <0.001 & <0.001 & 0.04 & 0.11 & 0.11 \\
-PRO & <0.001 & <0.001 & <0.001 & 0.01 & 0.04 & 0.03 \\
-REF & <0.01 & <0.001 & <0.001 & 0.08 & 0.15 & 0.15 \\
-COL & <0.001 & >0.05 & >0.05 & 0.37 & 0.09 & 0.07 \\
-INT & <0.001 & <0.001 & <0.001 & 0.01 & 0.04 & 0.04 \\
-IST & <0.001 & <0.001 & <0.001 & 0.01 & 0.03 & 0.03 \\
-PRI & >0.05 & >0.05 & >0.05 & 0.03 & 0.02 & 0.01 \\
-QUC & <0.001 & <0.001 & <0.001 & 0.00 & 0.02 & 0.02 \\
-QUV & <0.001 & <0.001 & <0.001 & 0.01 & 0.04 & 0.04 \\
-SST & <0.001 & <0.001 & <0.05 & 0.01 & 0.01 & 0.01 \\
-EQU & <0.001 & <0.001 & <0.01 & 0.03 & 0.04 & 0.02 \\
-MOR & <0.001 & <0.001 & <0.001 & 0.01 & 0.06 & 0.06 \\
-ORD & <0.001 & <0.001 & <0.001 & 0.01 & 0.03 & 0.03 \\
-TOP & <0.001 & <0.001 & <0.001 & 0.01 & 0.05 & 0.04 \\
-APP & <0.001 & <0.001 & <0.001 & 0.01 & 0.03 & 0.02 \\
-BUT & <0.05 & <0.001 & <0.001 & 0.01 & 0.05 & 0.05 \\
-COO & <0.001 & <0.001 & <0.001 & 0.05 & 0.03 & 0.02 \\
-DXP & <0.001 & <0.001 & <0.001 & 0.07 & 0.08 & 0.06 \\
-DXT & <0.001 & <0.001 & <0.001 & 0.03 & 0.06 & 0.05 \\
-EXG & <0.001 & <0.001 & <0.001 & 0.01 & 0.03 & 0.03 \\
-EXS & <0.001 & <0.001 & >0.05 & 0.01 & 0.02 & 0.00 \\
-EXT & >0.05 & <0.001 & <0.001 & 0.00 & 0.02 & 0.02 \\
-ALT & <0.001 & <0.001 & >0.05 & 0.05 & 0.05 & 0.01 \\
-AND & <0.001 & <0.001 & <0.01 & 0.00 & 0.02 & 0.01 \\
-DIS & <0.001 & >0.05 & >0.05 & 0.01 & 0.01 & 0.01 \\
-IMP & <0.001 & <0.001 & >0.05 & 0.02 & 0.03 & 0.00 \\
-XCL & <0.001 & <0.001 & <0.001 & 0.01 & 0.04 & 0.04 \\
-NEC & <0.001 & <0.001 & <0.001 & 0.02 & 0.06 & 0.06 \\
-NOT & <0.001 & <0.001 & <0.001 & 0.01 & 0.06 & 0.06 \\
-POS & <0.001 & <0.001 & <0.001 & 0.03 & 0.10 & 0.10 \\
-ART & <0.001 & <0.001 & <0.001 & 0.01 & 0.07 & 0.07 \\
-GEO & <0.001 & <0.05 & <0.001 & 0.06 & 0.10 & 0.10 \\
-GPE & <0.001 & <0.001 & <0.001 & 0.04 & 0.11 & 0.11 \\
-GPO & <0.001 & >0.05 & >0.05 & 0.01 & 0.02 & 0.01 \\
-HAP & <0.001 & <0.05 & <0.05 & 0.19 & 0.14 & 0.14 \\
-LIT & <0.001 & >0.05 & >0.05 & 0.44 & 0.16 & 0.16 \\
-ORG & <0.001 & <0.001 & <0.001 & 0.02 & 0.07 & 0.07 \\
-PER & <0.001 & <0.001 & <0.001 & 0.01 & 0.06 & 0.06 \\
-UOM & <0.001 & <0.001 & <0.001 & 0.04 & 0.11 & 0.11 \\
-CLO & <0.001 & <0.01 & <0.001 & 0.34 & 0.26 & 0.26 \\
-DEC & >0.05 & <0.001 & <0.001 & 0.23 & 0.25 & 0.25 \\
-DOM & <0.05 & <0.001 & <0.001 & 0.13 & 0.25 & 0.25 \\
-DOW & <0.001 & <0.01 & <0.001 & 0.14 & 0.15 & 0.15 \\
-MOY & <0.05 & <0.001 & <0.001 & 0.14 & 0.26 & 0.26 \\
-YOC & <0.001 & <0.001 & <0.001 & 0.17 & 0.27 & 0.27 \\
-FUT & <0.001 & <0.01 & <0.001 & 0.01 & 0.03 & 0.03 \\
-NOW & <0.001 & <0.001 & <0.001 & 0.05 & 0.04 & 0.04 \\
-PFT & <0.001 & <0.001 & <0.001 & 0.02 & 0.07 & 0.06 \\
-PRG & <0.001 & >0.05 & >0.05 & 0.21 & 0.07 & 0.07 \\
-CON & <0.001 & <0.001 & <0.001 & 0.00 & 0.02 & 0.02 \\
-GRP & <0.001 & <0.001 & <0.001 & 0.01 & 0.05 & 0.05 \\
-ROL & <0.001 & <0.001 & <0.001 & 0.01 & 0.04 & 0.04 \\
+QUE & <.001 & <.001 & <.001 & 0.03 & 0.08 & 0.08 \\
+DEF & <.001 & <.001 & <.001 & 0.02 & 0.07 & 0.07 \\
+EMP & <.001 & <.001 & <.001 & 0.06 & 0.11 & 0.11 \\
+HAS & <.001 & <.001 & <.001 & 0.04 & 0.11 & 0.11 \\
+PRO & <.001 & <.001 & <.001 & 0.01 & 0.04 & 0.03 \\
+REF & <.01 & <.001 & <.001 & 0.08 & 0.15 & 0.15 \\
+COL & <.001 & >.05 & >.05 & 0.37 & 0.09 & 0.07 \\
+INT & <.001 & <.001 & <.001 & 0.01 & 0.04 & 0.04 \\
+IST & <.001 & <.001 & <.001 & 0.01 & 0.03 & 0.03 \\
+PRI & >.05 & >.05 & >.05 & 0.03 & 0.02 & 0.01 \\
+QUC & <.001 & <.001 & <.001 & 0.00 & 0.02 & 0.02 \\
+QUV & <.001 & <.001 & <.001 & 0.01 & 0.04 & 0.04 \\
+SST & <.001 & <.001 & <.05 & 0.01 & 0.01 & 0.01 \\
+EQU & <.001 & <.001 & <.01 & 0.03 & 0.04 & 0.02 \\
+MOR & <.001 & <.001 & <.001 & 0.01 & 0.06 & 0.06 \\
+ORD & <.001 & <.001 & <.001 & 0.01 & 0.03 & 0.03 \\
+TOP & <.001 & <.001 & <.001 & 0.01 & 0.05 & 0.04 \\
+APP & <.001 & <.001 & <.001 & 0.01 & 0.03 & 0.02 \\
+BUT & <.05 & <.001 & <.001 & 0.01 & 0.05 & 0.05 \\
+COO & <.001 & <.001 & <.001 & 0.05 & 0.03 & 0.02 \\
+DXP & <.001 & <.001 & <.001 & 0.07 & 0.08 & 0.06 \\
+DXT & <.001 & <.001 & <.001 & 0.03 & 0.06 & 0.05 \\
+EXG & <.001 & <.001 & <.001 & 0.01 & 0.03 & 0.03 \\
+EXS & <.001 & <.001 & >.05 & 0.01 & 0.02 & 0.00 \\
+EXT & >.05 & <.001 & <.001 & 0.00 & 0.02 & 0.02 \\
+ALT & <.001 & <.001 & >.05 & 0.05 & 0.05 & 0.01 \\
+AND & <.001 & <.001 & <.01 & 0.00 & 0.02 & 0.01 \\
+DIS & <.001 & >.05 & >.05 & 0.01 & 0.01 & 0.01 \\
+IMP & <.001 & <.001 & >.05 & 0.02 & 0.03 & 0.00 \\
+XCL & <.001 & <.001 & <.001 & 0.01 & 0.04 & 0.04 \\
+NEC & <.001 & <.001 & <.001 & 0.02 & 0.06 & 0.06 \\
+NOT & <.001 & <.001 & <.001 & 0.01 & 0.06 & 0.06 \\
+POS & <.001 & <.001 & <.001 & 0.03 & 0.10 & 0.10 \\
+ART & <.001 & <.001 & <.001 & 0.01 & 0.07 & 0.07 \\
+GEO & <.001 & <.05 & <.001 & 0.06 & 0.10 & 0.10 \\
+GPE & <.001 & <.001 & <.001 & 0.04 & 0.11 & 0.11 \\
+GPO & <.001 & >.05 & >.05 & 0.01 & 0.02 & 0.01 \\
+HAP & <.001 & <.05 & <.05 & 0.19 & 0.14 & 0.14 \\
+LIT & <.001 & >.05 & >.05 & 0.44 & 0.16 & 0.16 \\
+ORG & <.001 & <.001 & <.001 & 0.02 & 0.07 & 0.07 \\
+PER & <.001 & <.001 & <.001 & 0.01 & 0.06 & 0.06 \\
+UOM & <.001 & <.001 & <.001 & 0.04 & 0.11 & 0.11 \\
+CLO & <.001 & <.01 & <.001 & 0.34 & 0.26 & 0.26 \\
+DEC & >.05 & <.001 & <.001 & 0.23 & 0.25 & 0.25 \\
+DOM & <.05 & <.001 & <.001 & 0.13 & 0.25 & 0.25 \\
+DOW & <.001 & <.01 & <.001 & 0.14 & 0.15 & 0.15 \\
+MOY & <.05 & <.001 & <.001 & 0.14 & 0.26 & 0.26 \\
+YOC & <.001 & <.001 & <.001 & 0.17 & 0.27 & 0.27 \\
+FUT & <.001 & <.01 & <.001 & 0.01 & 0.03 & 0.03 \\
+NOW & <.001 & <.001 & <.001 & 0.05 & 0.04 & 0.04 \\
+PFT & <.001 & <.001 & <.001 & 0.02 & 0.07 & 0.06 \\
+PRG & <.001 & >.05 & >.05 & 0.21 & 0.07 & 0.07 \\
+CON & <.001 & <.001 & <.001 & 0.00 & 0.02 & 0.02 \\
+GRP & <.001 & <.001 & <.001 & 0.01 & 0.05 & 0.05 \\
+ROL & <.001 & <.001 & <.001 & 0.01 & 0.04 & 0.04 \\
 \end{buptlongtable}
 \endgroup
 
+Furthermore, we constructed three effect sizes based on intra-sentence relative positions: Jensen-Shannon Divergence (JSD) for distribution shapes, Wasserstein distance for optimal transport costs across distributions, and mean relative position difference ($\Delta$Pos) for average positional shifts. Analysis of these metrics in Table \ref{tab:tag_test} reveals a pronounced long-tail pattern, i.e., a Pareto-type concentration in which a small subset of tags accounts for most of the large effect sizes (see Figure \ref{fig:pareto_distribution}). Specifically, 18.18\% of tags exceed 0.1 on JSD (10/55), 25.45\% exceed 0.1 on Wasserstein distance (14/55), and 25.45\% exceed 0.1 on mean position difference (14/55). The remaining tags, despite statistical significance, show only marginal metric differences (e.g., General Concepts ``CON'' yield a JSD of merely 0.0027). Consequently, the overall word order divergence profile between the two languages is primarily driven by macro-level positional shifts of a small subset of functional chunks, whereas the majority of chunks lack concentrated spatial variances. To this end, Figure \ref{fig:distribution_sim} shows the chunks with similar positional distribution patterns.
 
 \begin{figure}[h]
     \centering
@@ -107,9 +113,6 @@ ROL & <0.001 & <0.001 & <0.001 & 0.01 & 0.04 & 0.04 \\
     \caption{Pareto effect of chunk distribution discrepancies}
     \label{fig:pareto_distribution}
 \end{figure}
-
-Furthermore, we constructed three effect sizes based on intra-sentence relative positions: Jensen-Shannon Divergence (JSD) for distribution shapes, Wasserstein distance for optimal transport costs across distributions, and mean relative position difference ($\Delta$Pos) for average positional shifts. Analysis of these metrics in Table \ref{tab:tag_test} reveals a pronounced long-tail pattern, i.e., a Pareto-type concentration in which a small subset of tags accounts for most of the large effect sizes (see Figure \ref{fig:pareto_distribution}). Specifically, 18.18\% of tags exceed 0.1 on JSD (10/55), 25.45\% exceed 0.1 on Wasserstein distance (14/55), and 25.45\% exceed 0.1 on mean position difference (14/55). The remaining tags, despite statistical significance, show only marginal metric differences (e.g., General Concepts ``CON'' yield a JSD of merely 0.0027). Consequently, the overall word order divergence profile between the two languages is primarily driven by macro-level positional shifts of a small subset of functional chunks, whereas the majority of chunks lack concentrated spatial variances. To this end, Figure \ref{fig:distribution_sim} shows the chunks with similar positional distribution patterns.
-
 
 
 \begin{figure}[h]
@@ -132,6 +135,8 @@ Yet this macro-level consistency coexists with pronounced local divergences. The
 
 \section{Per-Chunk Distributional Profiles}
 
+The aggregate statistical results establish that positional divergence follows a pronounced Pareto distribution across the 55 shared chunk categories, with a small subset of tags accounting for the majority of measurable displacement. This section examines the content of that distribution in closer detail. Classifying chunks by the shape of their intra-sentence positional profiles yields coherent cross-categorical clusters whose empirical structure both validates and complicates established single-principle accounts of Chinese linearization.
+
 \subsection{Chunk Taxonomy by Distribution}
 
 \begin{figure}[h]
@@ -143,7 +148,9 @@ Yet this macro-level consistency coexists with pronounced local divergences. The
 
 Specifically, this study classifies all chunks into six categories based on their empirical probability distribution shapes of intra-sentence relative positions: strong pre-position, weak pre-position, uniform distribution, weak post-position, strong post-position, and U-shaped distribution. Categorical statistics, as shown in Figure \ref{fig:distribution_shape_categories}, indicate that despite the afore-established overall divergences, both English and Chinese possess typical tags within all six classifications, with shared chunk tags coexisting identically across categories. This confirms that semantic-level word orders in both languages accommodate extensive variability ranges and structural universals, efficiently complementing and granularizing conventional typological frameworks.
 
-Significantly, 38.18\% of Chinese chunks fall exclusively into the strong pre-position distribution, consolidating statistical evidence for distinct ``background information first'' \cite{ma_contrastive_2025} and ``perception first'' \cite{zh-wang_initiation-continuation_2024} properties. Conversely, the distribution shape categories for English chunks remain relatively balanced, though 23.64\% of them manifest evident strong post-position patterns compared to Chinese. This drastic contrast in directional spatial preferences between English and Chinese chunks exhibits its highest prominence among temporal functional chunks (e.g., Dates, Years, and Eras). Beyond aggregate proportions, three contrasting distributional profiles (hereafter referred to as Profile 1-3) emerge from the data, each representing a cluster of respective chunk categories. They are organized by the directional opposition between the two languages' positional shape taxonomy above.
+Significantly, 38.18\% of Chinese chunks fall exclusively into the strong pre-position distribution, consolidating statistical evidence for distinct ``background information first'' \cite{ma_contrastive_2025} and ``perception first'' \cite{zh-wang_initiation-continuation_2024} properties. Conversely, the distribution shape categories for English chunks remain relatively balanced, though 23.64\% of them manifest evident strong post-position patterns compared to Chinese. This drastic contrast in directional spatial preferences between English and Chinese chunks exhibits its highest prominence among temporal functional chunks (e.g., Dates, Years, and Eras). 
+
+Beyond aggregate proportions, three contrasting distributional profiles (hereafter referred to as Profile 1-3) emerge from the data, each representing a cluster of respective chunk categories. They are organized by the directional opposition between the two languages' positional shape taxonomy above.
 
 (1) TIM Cluster: the most pronounced positional asymmetry concentrates in chunks exhibiting strong pre-position distributions in Chinese against uniform or post-position distributions in English. Table \ref{tab:tim_distribution} presents the distributional metrics for this group. 
 
@@ -164,6 +171,12 @@ DOW & Day of week         &   65 &  603 & 0.36 & 0.50 & 0.14 \\
 All five tags record position differences ($\Delta$Pos) exceeding 0.14, with Year of Century (YOC) and Month of Year (MOY) showing the largest displacements across the entire 55-tag dataset (0.27 and 0.26, respectively). Jensen-Shannon Divergence (JSD) values peak correspondingly: YOC reaches 0.17 and Decade expressions (DEC) reach 0.23, placing both within the top five across all effect size rankings. In Chinese, these temporal specificity expressions cluster at the sentence-initial zone (mean positions 0.23--0.36), consistent with the ``background information first'' linearization principle \cite{ma_contrastive_2025} and the ``perception first'' account of Chinese sentence initiation \cite{zh-wang_initiation-continuation_2024}. The corresponding English distributions span from uniform (YOC, DEC) to weak post-position (DOM), confirming a gradient of post-posing preference rather than a categorical rule and consistent with the head-initial NP and rightward adjunction properties of English \cite{dryer_world_2013, huang_more_1994}.
 
 
+\begingroup
+% Temporary: force single spacing for this table only.
+\renewcommand{\arraystretch}{1.0}
+\linespread{1.0}\selectfont
+% Override the global label separator (default is two spaces in the template).
+\captionsetup{labelsep=space}
 
 \begin{buptlongtable}{@{} l >{\raggedright\arraybackslash}p{0.72\textwidth} r @{} }{Illustrative examples: TIM Cluster}{tab:tim_examples}
 \toprule
@@ -197,6 +210,8 @@ F22AA-21 & {\setstretch{1.2}While much was made of the Grant Monument Associatio
 }% 分组结束，自动恢复正文的行距、字号、对齐方式
 \vspace{4pt}
 
+\endgroup
+
 (2) Peripheral A: Chinese pre/middle vs. English post. A second group extends the Chinese pre/uniform versus English post-position pattern into pronominal, geopolitical, and quantitative semantic domains, as shown in Table \ref{tab:nontemp_distribution}. 
 
 \begin{bupttable}{Distributional metrics: Peripheral A}{tab:nontemp_distribution}
@@ -215,6 +230,12 @@ GEO & Geographical locations         & 1053  &  133 & 0.45 & 0.55 & 0.10 \\
 Reflexive and reciprocal pronouns (REF) record the highest position difference among non-temporal tags (0.15), with Chinese placing them at the sentence midpoint (0.48) and English placing them in the post-verbal zone (0.63). In Chinese, reflexives such as 自己 and 彼此 function as co-referential continuators within topic chains \cite{li_topic_2004}, anchoring earlier in the linear string; in English, reflexives are syntactically bound as object arguments within the predicate, placing them structurally post-verbal. Units of measurement (UOM) show a parallel pattern: Chinese head-final NP structure embeds measure phrases before the head noun, while English head-initial structure positions them rightward \cite{dryer_world_2013}. Geo-political entities (GPE) and geographical locations (GEO) record consistent Chinese-pre / English-post alignment (position differences of 0.10 for both), compatible with the topic-prominence property of Chinese \cite{li_subject_1976}: named locations function as scene-setting frame topics and occupy pre-verbal positions in Chinese, whereas English typically realizes such information as post-verbal prepositional phrases. The comparatively small English sample for GEO ($n=$133) is noted; its inclusion is supported by directional consistency with GPE and by significance across KS and MWU tests.
 
 
+\begingroup
+% Temporary: force single spacing for this table only.
+\renewcommand{\arraystretch}{1.0}
+\linespread{1.0}\selectfont
+% Override the global label separator (default is two spaces in the template).
+\captionsetup{labelsep=space}
 
 \begin{buptlongtable}{@{} l >{\raggedright\arraybackslash}p{0.72\textwidth} r @{} }{Illustrative examples: Peripheral A}{tab:nontemp_examples}
 \toprule
@@ -243,7 +264,7 @@ A15AA-9 & {\setstretch{1.2}After refueling, they got on the long - range plane f
 F37AA-48 & {\setstretch{1.2}In 2014, the Blue Ridge Observatory and Star Park became the first International Dark Sky Park designated in the \texttt{<GEO>}Southeast\texttt{</GEO>} U.S.\par} & 0.93 \\
 \end{buptlongtable}
 
-
+\endgroup
 
 (3) Peripheral B: Chinese post-position vs. English pre-position. A third distributional profile runs counter to the pre-position dominance identified above. A coherent set of modal, emphatic, and interrogative chunks exhibits the reversed asymmetry: Chinese places them in weak or strong post-position while English positions them comparatively earlier, as summarized in Table \ref{tab:reversed_distribution}. 
 
@@ -262,6 +283,12 @@ NOT & Negation             & 14610 & 11902 & 0.53 & 0.47 & 0.06 \\
 
 Interrogative words (QUE) show one sound reversal, with Chinese mean position 0.65 against English 0.57. This is consistent with the typological distinction between wh-in-situ in Chinese versus obligatory Wh-movement to sentence-initial Specifier of Complement Phrases (CP), i.e. ``Spec-CP'' in English \cite{huang_more_1994}. Possibility modality chunks (POS), including 可能 and 也许 in Chinese, and \textit{might}/\textit{possibly} in English, similarly cluster later in Chinese (mean 0.55) relative to English (mean 0.44). Emphatic pronouns (EMP) likewise post-pose in Chinese relative to English, reflecting the co-referential topic-chain structure of Chinese discourse: emphatics trail the topicalized subject rather than appear as pre-verbal sentence-level intensifiers \cite{li_topic_2004}. Negation (NOT) carries the smallest position difference in this group (0.06) but maintains consistent directionality across all statistical tests. 
 
+\begingroup
+% Temporary: force single spacing for this table only.
+\renewcommand{\arraystretch}{1.0}
+\linespread{1.0}\selectfont
+% Override the global label separator (default is two spaces in the template).
+\captionsetup{labelsep=space}
 
 \begin{buptlongtable}{@{} l >{\raggedright\arraybackslash}p{0.72\textwidth} r @{} }{Illustrative examples: Peripheral B}{tab:reversed_examples}
 \toprule
@@ -294,6 +321,8 @@ G01AA-4 & {\setstretch{1.2}This would \texttt{<NOT>}not\texttt{</NOT>} be one of
 M01AA-8 & {\setstretch{1.2}Aylen did \texttt{<NOT>}n't\texttt{</NOT>} react but my drones saw Farid and Tifany exchange significant looks.\par} & 0.15 \\
 \end{buptlongtable}
 
+\endgroup
+
 \subsection{Kaleidoscopic Asymmetries Refute Slogan-like Principles}
 
 The three distributional profiles demonstrate that E-C word order asymmetry does not operate in a single direction: while temporal and locative information tends to be fronted in Chinese (Profile 1 and 2), predicative-domain modifiers and interrogative operators exhibit the opposite preference (Profile 3). This finding, at minimum, complicates the totalizing accounts that have long dominated E-C contrastive research, including the Hallidaian ``Given-New'' principle \cite{halliday_notes_1967}, the Chinese grammarians' ``least information first'' \cite{zh-yuan_cognitive_2000}, ``identifiability'' \cite{zh-lu_word_2005}, and ``easy to hard'' \cite{shen_2019_beyond_subject_predicate}, as well as the more recent ``perception first'' \cite{zh-wang_initiation-continuation_2024} and ``background information first'' \cite{ma_contrastive_2025}. Each of these theories, in its own formulation, characterizes Chinese word order as gravitating toward a globally pre-posing linearization; yet the distributional evidence assembled here suggests that such characterizations, while capturing genuine tendencies in certain semantic domains, may overextend their scope when applied to the language as a whole.
@@ -325,12 +354,20 @@ AND & Conjunctive or universal quantifiers & 20712 & 39707 & 0.53 & 0.54 \\
 \end{tabularx}
 \end{bupttable}
 
+\newpage
+
 In the shared pre-position group, implicational connectives (IMP) record the lowest absolute mean positions across the entire dataset in both languages (0.32 in Chinese, 0.31 in English; JSD = 0.02), confirming that conditional frame-setting is universally fronted. Contrastive connectives (BUT) and person names (PER) similarly cluster in weak to strong pre-position in both languages (JSD = 0.01 for both), consistent with the Given-Before-New principle \cite{halliday_notes_1967}: propositional frame-setters and referentially given information occupy sentence-initial positions across languages. Temporal deixis (DXT) shows the same pattern (JSD = 0.03). 
 
 In the shared post-position group, simple eventive forms (EXS), the second highest-frequency tags in the dataset ($n=$ 170,161 in Chinese, $n=$ 44,135 in English) other than genral concepts (CON), record JSD values approaching zero (0.01), confirming that the core semantic scaffold of event expressions is positioned nearly equivalently in both languages. Group-denoting expressions (GRP) and conjunctive/universal quantifiers likewise show weak post-position in both (JSD = 0.01, 0.00, respectively). 
 
 These convergences corroborate the view that a shared organizational logic underlies the surface typological divergences: the core content carriers are linearized equivalently, while peripheral functional and modifier chunks diverge \cite{goldberg1995constructions, arnon_more_2010}.
 
+\begingroup
+% Temporary: force single spacing for this table only.
+\renewcommand{\arraystretch}{1.0}
+\linespread{1.0}\selectfont
+% Override the global label separator (default is two spaces in the template).
+\captionsetup{labelsep=space}
 
 \begin{buptlongtable}{@{} l >{\raggedright\arraybackslash}p{0.72\textwidth} r @{} }{Illustrative examples: Shared}{tab:shared_examples}
 \toprule
@@ -375,6 +412,8 @@ G01AA-11 & {\setstretch{1.2}Launching into his upbeat welcome, Welch invoked the
 L01AA-57 & {\setstretch{1.2}``Yeah, that's cool. I'll just go through \texttt{<AND>}anything\texttt{</AND>} \texttt{<AND>}that\texttt{</AND>} has a drawer pull on it ,'' Buddy Lee said.\par} & 0.53$^*$ \\
 \end{buptlongtable}
 
+\endgroup
+
 {% 分组开始：所有设置仅在本组内生效，结束后自动恢复正文格式
 \vspace{-24pt}
 \raggedright\footnotesize % 先设置字号，再设置行距
@@ -385,6 +424,13 @@ L01AA-57 & {\setstretch{1.2}``Yeah, that's cool. I'll just go through \texttt{<A
 \vspace{4pt}
 
 While the four profiles above capture robust statistical tendencies, corpus evidence also contains recurrent counterexamples. To keep the contrast transparent, Table \ref{tab:counter_examples} presents one Chinese-English pair for each profile-level reversal.
+
+\begingroup
+% Temporary: force single spacing for this table only.
+\renewcommand{\arraystretch}{1.0}
+\linespread{1.0}\selectfont
+% Override the global label separator (default is two spaces in the template).
+\captionsetup{labelsep=space}
 
 \begin{buptlongtable}{@{} l >{\raggedright\arraybackslash}p{0.72\textwidth} r @{} }{Illustrative counterexamples across the four profiles}{tab:counter_examples}
 \toprule
@@ -408,6 +454,8 @@ D01AA-38 & {\setstretch{1.2}But my purpose is not to add to any load of guilt yo
 D03-122 & {\setstretch{1.2}遇到任何问题时，既要有最好的期盼，也要做最坏的打算，凡事都应退一步想：\texttt{<IMP>}若\texttt{</IMP>}是失败，我该怎么办？\par} & 0.82 \\
 B07AF-2 & {\setstretch{1.2}But even though President Biden, unlike Donald Trump, is supportive of the plan, a quick okay is impossible \texttt{<IMP>}if\texttt{</IMP>} the law is to be followed.\par} & 0.81 \\
 \end{buptlongtable}
+\endgroup
+
 
 The default profile (Profile 1 and 2) predicts Chinese-pre/English-post for MOY and GPE, yet each pair in Table \ref{tab:counter_examples} shows the opposite under specific discourse pressure. In B13-57, \texttt{<MOY>} is pushed late because the clause first lays out policy-scale background and route specification, then lands the date as the final operational payload. F04AA-21 fronts \texttt{<MOY>} to anchor the narrative timeline before the emotionally loaded aftermath clause. In B01-4, it delays both \texttt{<GPE>} items because the sentence is organized as a cumulative inventory that culminates in geographic span. In F01AA-33, it fronts \texttt{<GPE>} (``Pennsylvania'') as scene-setting; the opening locative frame prepares the later evaluative image (``chocolate fairyland''), creating a staged descriptive effect.
 
@@ -424,6 +472,9 @@ The implication for methodology is that introspection-based construction samplin
 Precisely as \citet{newmeyer_history_2010} observes in reviewing the history of linguistics, while formal theories strive for an self-reliant system, irrespective of any external factors, ``functional pressure'' constantly ``threatens'' these formal notations and logics; the distributional evidence assembled here suggests that word order asymmetry is one such domain where the pursuit of algebraic elegance must yield to the irreducible complexity of function/semantics/information. A chunk-level distributional description does not resolve this complexity, but it does make it visible, and in doing so, provides a more transparent empirical foundation for calibrating the scope and limits of existing theoretical claims.
 
 \section{Chunk Transitions}
+
+Intra-sentence positional distributions characterize where each chunk type tends to appear but leave unanswered the question of sequential architecture: whether particular category sequences are preferred, how densely and centrally chunks are interconnected within the linear string, and whether the transition topology itself differs between the two languages in ways that illuminate their underlying organizational logic. This section approaches word order as a dynamic, relational property, modeling the sequential co-occurrence of semantic categories through directed transition networks and conditional probability matrices. 
+
 \subsection{Holistic Network vs. Subnetworks}
 
 Within the node network graphs, node sizes correspond to chunk occurrence frequencies, arrow directions map transition trajectories from source to target nodes, and arrow thicknesses denote directional transition probabilities. To filter practically meaningful transition relations, a transition probability threshold greater than 0.1 was implemented, retaining exclusively chunk nodes located above the 75\% percentile in cumulative frequency.
@@ -444,7 +495,7 @@ Heatmap visualizations further corroborate sharp quantitative chunk transition d
 
 \begin{figure}[h]
     \centering
-    \includegraphics[width=0.9\textwidth]{figures/EDA/heatmap_combined.pdf}
+    \includegraphics[width=\textwidth]{figures/EDA/heatmap_combined.pdf}
     \caption{Heatmap contrast of chunk transition probabilities}
     \label{fig:transition_heatmap_contrast}
 \end{figure}
