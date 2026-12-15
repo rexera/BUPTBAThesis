@@ -11,6 +11,8 @@
 
 > 马义然（Yiran Rex Ma）, 2022级人文学院英语专业（语言学与语言智能方向）
 
+> **2026年度校优秀毕业论文（设计）**
+
 **本项目基于[BUPTBachelorThesis](https://github.com/BYRIO/BUPTBachelorThesis)修改，满足北京邮电大学英语专业（语言学、翻译方向）本科毕业论文的格式要求。**
 
 此处，单开一段，感谢开路先锋。
