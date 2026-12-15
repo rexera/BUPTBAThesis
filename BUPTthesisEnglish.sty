@@ -17,12 +17,12 @@
 \setsansfont[Mapping=tex-text]{Arial}
 \setmonofont{Courier New}
 
-% CJK font family (prefer Windows-style Songti when available)
-\IfFontExistsTF{SimSun}{
-  \setCJKmainfont{SimSun}
+% CJK font family (prefer macOS Songti, then Windows SimSun)
+\IfFontExistsTF{Songti SC}{
+  \setCJKmainfont{Songti SC}
 }{
-  \IfFontExistsTF{Songti SC}{
-    \setCJKmainfont{Songti SC}
+  \IfFontExistsTF{SimSun}{
+    \setCJKmainfont{SimSun}
   }{
     \setCJKmainfont{STSong}
   }

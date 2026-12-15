@@ -1,2 +1,26 @@
 .DS_Store
 *.synctex.gz
+*.xdv
+
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.lof
+*.lot
+*.out
+*.run.xml
+*.toc
+missfont.log
+
+# Local working notes and condensed summary (not part of the template)
+.agent/
+archive/
+TODO.md
+summary.tex
+summary.pdf
+论文简介.txt
