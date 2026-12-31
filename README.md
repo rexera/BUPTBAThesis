@@ -78,3 +78,7 @@
 我不知道谁会再一次需要这个模版。我单纯是：厌倦Word调整格式、习惯了latex的工作流，并且讶异于我校的“主流专业”与“边缘专业”在这一意义上的又一隔阂。或许只有我会做这件事。
 
 那么，欢迎，未来的同路人，前提是这个专业还能顽强不息地存续下去。
+
+## License
+
+本仓库基于 [BYRIO/BUPTBachelorThesis](https://github.com/BYRIO/BUPTBachelorThesis)（MIT License）修改，并沿用 [MIT License](LICENSE)。论文正文与摘要等内容归作者所有，引用请注明出处。
